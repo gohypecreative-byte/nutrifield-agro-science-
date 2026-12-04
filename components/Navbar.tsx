@@ -1,0 +1,186 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, X, User } from "lucide-react";
+import { NutrifieldLogo } from "./NutrifieldLogo";
+import { useLanguage } from "@/context/LanguageContext";
+import { NAV_ALL_PAGES, NAV_PRIMARY } from "@/data/company";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const { lang, toggleLang, t } = useLanguage();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const isHome = pathname === "/";
+  const transparent = isHome && !scrolled && !mobileOpen;
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const morePages = NAV_ALL_PAGES.filter(
+    (item) => !NAV_PRIMARY.some((p) => p.href === item.href)
+  );
+
+  return (
+    <header
+      className={`${
+        isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
+      } z-40 transition-colors duration-300 ${
+        transparent
+          ? "border-b border-transparent bg-transparent shadow-none"
+          : "border-b border-[#DCE7D5] bg-[#FBFCF8]/95 shadow-sm backdrop-blur-md"
+      }`}
+    >
+      <div className="flex w-full items-center justify-between gap-2 px-4 py-2.5 sm:px-8 lg:px-10 xl:px-14">
+        <Link
+          href="/"
+          className="shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          aria-label="Nutrifield Agro Science Home"
+        >
+          <NutrifieldLogo light={transparent} />
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1.5" aria-label="Main Navigation">
+          {NAV_PRIMARY.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors xl:px-3.5 xl:text-sm ${
+                  transparent
+                    ? active
+                      ? "bg-white/20 text-white font-semibold"
+                      : "text-white/90 hover:bg-white/15 hover:text-white"
+                    : active
+                      ? "bg-[#EEF5EA] text-[#14532D] font-semibold"
+                      : "text-[#132217] hover:bg-[#EEF5EA]/70 hover:text-[#14532D]"
+                }`}
+              >
+                {t(item.label)}
+              </Link>
+            );
+          })}
+
+          {/* More Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
+              onBlur={() => setTimeout(() => setMoreOpen(false), 180)}
+              aria-expanded={moreOpen}
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors xl:px-3.5 xl:text-sm ${
+                transparent
+                  ? "text-white/90 hover:bg-white/15 hover:text-white"
+                  : "text-[#132217] hover:bg-[#EEF5EA]/70 hover:text-[#14532D]"
+              }`}
+            >
+              {t({ en: "Explore", hi: "अधिक सेवाएं" })}
+              <ChevronDown className="h-4 w-4" />
+            </button>
+
+            {moreOpen && (
+              <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-[#DCE7D5] bg-white p-2 shadow-xl">
+                {morePages.map((page) => (
+                  <Link
+                    key={page.href}
+                    href={page.href}
+                    onClick={() => setMoreOpen(false)}
+                    className={`block rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
+                      pathname === page.href
+                        ? "bg-[#EEF5EA] font-semibold text-[#14532D]"
+                        : "text-[#132217] hover:bg-[#EEF5EA]/60"
+                    }`}
+                  >
+                    {t(page.label)}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </nav>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label="Switch language between English and Hindi"
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
+              transparent
+                ? "border-white/35 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
+                : "border-[#DCE7D5] bg-[#EEF5EA] text-[#14532D] hover:bg-[#dcebd3]"
+            }`}
+          >
+            <span className={lang === "en" ? "underline decoration-2 underline-offset-4" : "opacity-75"}>
+              EN
+            </span>
+            <span className="opacity-40">|</span>
+            <span className={lang === "hi" ? "underline decoration-2 underline-offset-4" : "opacity-75"}>
+              हिं
+            </span>
+          </button>
+
+          <Link
+            href="/digital-platform"
+            className={`hidden min-h-[40px] items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition sm:inline-flex ${
+              transparent
+                ? "border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
+                : "border-[#14532D]/25 bg-white text-[#14532D] hover:bg-[#EEF5EA]"
+            }`}
+          >
+            <User className="h-4 w-4" />
+            {t({ en: "Platform", hi: "प्लेटफॉर्म" })}
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            className={`inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-full border p-2 lg:hidden ${
+              transparent
+                ? "border-white/40 bg-white/15 text-white"
+                : "border-[#DCE7D5] bg-white text-[#14532D]"
+            }`}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="border-t border-[#DCE7D5] bg-[#FBFCF8] px-4 py-4 lg:hidden">
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+            {NAV_ALL_PAGES.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                onClick={() => setMobileOpen(false)}
+                className={`flex min-h-[48px] items-center rounded-xl px-4 py-2.5 text-sm font-medium ${
+                  pathname === page.href
+                    ? "bg-[#14532D] text-white"
+                    : "bg-white text-[#132217] border border-[#DCE7D5]"
+                }`}
+              >
+                {t(page.label)}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

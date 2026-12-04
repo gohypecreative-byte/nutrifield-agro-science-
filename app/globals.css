@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nf-leaf: #14532d;
+  --nf-mid: #1e7a43;
+  --nf-lime: #a3d65c;
+  --nf-yellow: #f2b705;
+  --nf-bg: #fbfcf8;
+  --nf-pale: #eef5ea;
+  --nf-footer: #0e2a1d;
+  --nf-blue: #2f7be8;
+  --nf-red: #c0453a;
+  --nf-amber: #c9922e;
+  --nf-ink: #132217;
+  --nf-muted: #4b5e51;
+  --nf-border: #dce7d5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--nf-bg);
+  --color-foreground: var(--nf-ink);
+  --color-leaf: var(--nf-leaf);
+  --color-mid: var(--nf-mid);
+  --color-lime: var(--nf-lime);
+  --color-sun: var(--nf-yellow);
+  --color-pale: var(--nf-pale);
+  --color-forest: var(--nf-footer);
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--nf-bg);
+  color: var(--nf-ink);
+  font-family: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+}
+
+/* Minimum 48px accessible tap targets for interactive controls */
+.tap-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.nf-card {
+  border-radius: 14px;
+  border: 1px solid var(--nf-border);
+  background-color: #ffffff;
+}
+
+/* Gentle reveal utility */
+@keyframes nf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nf-fade {
+  animation: nf-fade-up 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-nf-fade {
+    animation: none;
+  }
 }
