@@ -51,7 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#FBFCF8] text-[#132217]">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-[#FBFCF8] text-[#132217]"
+      >
         {gaId && (
           <>
             <Script

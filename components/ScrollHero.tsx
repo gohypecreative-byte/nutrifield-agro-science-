@@ -47,7 +47,7 @@ export function ScrollHero() {
       <div
         aria-hidden="true"
         style={{ transform: `translateY(${scrollY * 0.14}px)` }}
-        className="pointer-events-none absolute inset-x-0 top-[16%] z-10 flex select-none justify-center overflow-hidden sm:top-[10%] lg:top-[6%]"
+        className="pointer-events-none absolute inset-x-0 top-[22%] z-10 flex select-none justify-center overflow-hidden sm:top-[18%] lg:top-[15%]"
       >
         <span className="bg-gradient-to-b from-white/95 via-white/75 to-white/10 bg-clip-text text-[15.5vw] font-black uppercase leading-none tracking-[-0.04em] text-transparent drop-shadow-sm sm:text-[14.5vw]">
           NUTRIFIELD

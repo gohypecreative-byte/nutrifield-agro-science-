@@ -2,7 +2,18 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CloudSun, Droplets, Wind } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  CloudSun,
+  Droplets,
+  Layers,
+  Leaf,
+  MapPin,
+  MessageSquare,
+  Sprout,
+  Wind,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface WeatherSummary {
@@ -68,19 +79,146 @@ export function SmartFarmShowcase() {
 
   return (
     <section className="w-full bg-[#EEF5EA]/70 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-14">
-      <div className="grid w-full items-center gap-6 overflow-hidden rounded-[14px] bg-white p-5 shadow-sm sm:gap-8 sm:p-8 lg:grid-cols-12 lg:p-10">
+      <div className="relative grid w-full items-center gap-7 overflow-hidden rounded-3xl border border-[#DCE6D3] bg-gradient-to-br from-[#FBF9F2] via-[#F7F6EE] to-[#EFF4E8] p-5 shadow-[0_14px_40px_-14px_rgba(20,83,45,0.12)] sm:gap-9 sm:p-8 lg:grid-cols-12 lg:p-10">
+        {/* Top-Left Botanical Leaves Accent */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 140"
+          className="pointer-events-none absolute left-0 top-0 z-0 h-20 w-24 opacity-90 sm:h-28 sm:w-36"
+        >
+          <defs>
+            <linearGradient id="nfLeafTopA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#8CC63E" />
+              <stop offset="100%" stopColor="#3B7A1E" />
+            </linearGradient>
+            <linearGradient id="nfLeafTopB" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#A3D65C" />
+              <stop offset="100%" stopColor="#4F8D28" />
+            </linearGradient>
+          </defs>
+          {/* Main hanging leaf */}
+          <path
+            d="M0,0 C34,6 64,26 68,66 C34,64 10,38 0,0 Z"
+            fill="url(#nfLeafTopA)"
+          />
+          <path
+            d="M4,4 C28,22 48,40 65,63"
+            fill="none"
+            stroke="#D6EF9E"
+            strokeWidth="1.4"
+            strokeOpacity="0.65"
+          />
+          {/* Secondary upper leaf */}
+          <path
+            d="M28,0 C68,-2 104,10 124,38 C86,44 50,28 28,0 Z"
+            fill="url(#nfLeafTopB)"
+          />
+          <path
+            d="M34,2 C68,12 94,22 119,36"
+            fill="none"
+            stroke="#E3F5B8"
+            strokeWidth="1.2"
+            strokeOpacity="0.6"
+          />
+          {/* Small inner sprout leaf */}
+          <path
+            d="M0,26 C18,38 28,62 20,94 C4,74 -2,50 0,26 Z"
+            fill="#5C982C"
+            fillOpacity="0.85"
+          />
+        </svg>
+
+        {/* Bottom-Left Sprout & Leaves Accent */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 120"
+          className="pointer-events-none absolute bottom-0 left-0 z-0 h-20 w-28 opacity-90 sm:h-24 sm:w-36"
+        >
+          <defs>
+            <linearGradient id="nfLeafBotA" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3B7A1E" />
+              <stop offset="100%" stopColor="#94CF43" />
+            </linearGradient>
+          </defs>
+          {/* Soft soil mound */}
+          <path
+            d="M0,120 C35,96 88,96 135,120 Z"
+            fill="#5C4428"
+            fillOpacity="0.35"
+          />
+          {/* Stem */}
+          <path
+            d="M48,112 Q52,82 58,64"
+            fill="none"
+            stroke="#4C8625"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          {/* Left leaf */}
+          <path
+            d="M54,74 C36,50 14,48 6,58 C18,74 38,80 54,74 Z"
+            fill="url(#nfLeafBotA)"
+          />
+          <path
+            d="M51,73 C36,64 22,60 10,58"
+            fill="none"
+            stroke="#DDF4A6"
+            strokeWidth="1.1"
+            strokeOpacity="0.7"
+          />
+          {/* Right leaf */}
+          <path
+            d="M56,66 C74,40 98,38 110,48 C96,66 74,72 56,66 Z"
+            fill="url(#nfLeafBotA)"
+          />
+          <path
+            d="M59,65 C76,54 92,50 106,48"
+            fill="none"
+            stroke="#DDF4A6"
+            strokeWidth="1.1"
+            strokeOpacity="0.7"
+          />
+        </svg>
+
+        {/* Subtle Bottom Organic Hill Accent */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 100"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full sm:h-14"
+        >
+          <path
+            d="M0,55 C260,90 520,25 840,65 C1100,95 1290,45 1440,60 L1440,100 L0,100 Z"
+            className="fill-[#79994E]/25"
+          />
+          <path
+            d="M0,78 C320,45 640,98 980,68 C1200,50 1340,78 1440,70 L1440,100 L0,100 Z"
+            className="fill-[#4E7428]/20"
+          />
+        </svg>
+
         {/* Left Side: Smart Farm Info + Integrated Live Weather Strip */}
-        <div className="space-y-6 lg:col-span-6">
+        <div className="relative z-10 space-y-6 lg:col-span-6">
           <div>
-            <span className="inline-block rounded-full bg-[#14532D] px-3.5 py-1 text-xs font-semibold text-[#A3D65C]">
-              {t({ en: "Smart Farm & Digital Platform", hi: "स्मार्ट फार्म एवं डिजिटल प्लेटफॉर्म" })}
-            </span>
-            <h2 className="mt-3 font-heading text-3xl font-bold text-[#14532D] sm:text-4xl">
+            <h2 className="font-heading text-3xl font-bold leading-tight text-[#14532D] sm:text-4xl">
               {t({
                 en: "Your Farm, Soil & Weather in One Place",
                 hi: "आपका खेत, मिट्टी और मौसम — सब एक जगह",
               })}
             </h2>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 160 12"
+              className="mt-1 h-2.5 w-32 overflow-visible"
+            >
+              <path
+                d="M2 8 Q 80 2 158 6"
+                fill="none"
+                stroke="#6F9A2A"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
             <p className="mt-2.5 text-sm leading-relaxed text-[#4b5e51] sm:text-base">
               {t({
                 en: "Track crop stages, review periodic soil reports, watch orchard field practices, and check live spray weather without switching apps.",
@@ -90,39 +228,60 @@ export function SmartFarmShowcase() {
           </div>
 
           {/* 4 Smart Farm Feature Chips */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {[
-              { en: "Plot History", hi: "प्लॉट इतिहास" },
-              { en: "Soil & Leaf Reports", hi: "मृदा एवं पत्ती रिपोर्ट" },
-              { en: "Crop Stage Alerts", hi: "फसल अवस्था अलर्ट" },
-              { en: "Agronomist Chat", hi: "विशेषज्ञ सलाह" },
-            ].map((chip) => (
-              <span
-                key={chip.en}
-                className="rounded-full border border-[#DCE7D5] bg-[#FBFCF8] px-3.5 py-1.5 text-xs font-semibold text-[#14532D]"
-              >
-                {t(chip)}
-              </span>
-            ))}
+              { icon: MapPin, en: "Plot History", hi: "प्लॉट इतिहास" },
+              { icon: Leaf, en: "Soil & Leaf Reports", hi: "मृदा एवं पत्ती रिपोर्ट" },
+              { icon: Layers, en: "Crop Stage Alerts", hi: "फसल अवस्था अलर्ट" },
+              { icon: MessageSquare, en: "Agronomist Chat", hi: "विशेषज्ञ सलाह" },
+            ].map((chip) => {
+              const ChipIcon = chip.icon;
+              return (
+                <span
+                  key={chip.en}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D8E3CE] bg-[#F2F5E8] px-3.5 py-1.5 text-xs font-semibold text-[#14532D] shadow-2xs transition hover:border-[#1E7A43]/40 hover:bg-[#E7EFE0]"
+                >
+                  <ChipIcon className="h-3.5 w-3.5 text-[#1E7A43]" />
+                  {t(chip)}
+                </span>
+              );
+            })}
           </div>
 
           {/* Integrated Live Open-Meteo Weather Strip */}
-          <div className="rounded-2xl border border-[#DCE7D5] bg-[#EEF5EA]/70 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2F7BE8]">
+          <div className="relative overflow-hidden rounded-2xl border border-[#DCE4CE] bg-gradient-to-r from-[#FAF8EE] via-[#F4F6EA] to-[#E7EFE0] p-4 shadow-[0_4px_16px_-6px_rgba(20,83,45,0.12)] sm:p-5">
+            {/* Subtle Rolling Hills on Bottom-Right */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 400 110"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute bottom-0 right-0 h-24 w-64 opacity-70"
+            >
+              <path
+                d="M90,110 C170,65 250,40 400,20 L400,110 Z"
+                className="fill-[#D7E4C9]/70"
+              />
+              <path
+                d="M155,110 C225,75 300,55 400,45 L400,110 Z"
+                className="fill-[#C4D8B2]/75"
+              />
+            </svg>
+
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 border-r border-[#DCE4CE] pr-3 text-xs font-bold text-[#2F7BE8]">
                 <CloudSun className="h-4 w-4" />
                 {t({ en: "Live Farm Weather (Open-Meteo)", hi: "लाइव खेत मौसम (Open-Meteo)" })}
               </span>
-              <div className="inline-flex rounded-full border border-[#DCE7D5] bg-white p-0.5 text-xs font-semibold">
+              <div className="inline-flex rounded-full border border-[#E4D8BC] bg-[#FBF3DE] p-0.5 text-xs font-semibold shadow-2xs">
                 {(["Shimla", "Sonipat"] as const).map((city) => (
                   <button
                     key={city}
                     type="button"
                     onClick={() => setSelectedCity(city)}
-                    className={`rounded-full px-3 py-1 transition ${
+                    className={`rounded-full px-3.5 py-1 transition ${
                       selectedCity === city
-                        ? "bg-[#14532D] text-white"
-                        : "text-[#4b5e51] hover:text-[#14532D]"
+                        ? "bg-[#225128] text-white shadow-xs"
+                        : "text-[#3D4B3A] hover:text-[#14532D]"
                     }`}
                   >
                     {city}
@@ -132,19 +291,19 @@ export function SmartFarmShowcase() {
             </div>
 
             {loading ? (
-              <div className="mt-2.5 h-6 w-48 animate-pulse rounded bg-white" />
+              <div className="relative z-10 mt-3 h-6 w-48 animate-pulse rounded bg-white/80" />
             ) : weather ? (
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-                <span className="font-heading text-2xl font-bold text-[#14532D]">
+              <div className="relative z-10 mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                <span className="border-r border-[#DCE4CE] pr-4 font-heading text-2xl font-bold text-[#14532D]">
                   {Math.round(weather.temperature)}°C
                 </span>
-                <span className="font-semibold text-[#1E7A43]">{weather.condition}</span>
-                <span className="inline-flex items-center gap-1 text-xs text-[#4b5e51]">
+                <span className="font-bold text-[#1E5E2F]">{weather.condition}</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3C4B3E]">
                   <Wind className="h-3.5 w-3.5 text-[#2F7BE8]" />
                   {weather.windSpeed} km/h
                 </span>
                 {weather.humidity !== undefined && (
-                  <span className="inline-flex items-center gap-1 text-xs text-[#4b5e51]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3C4B3E]">
                     <Droplets className="h-3.5 w-3.5 text-[#2F7BE8]" />
                     {weather.humidity}% RH
                   </span>
@@ -152,7 +311,7 @@ export function SmartFarmShowcase() {
               </div>
             ) : null}
 
-            <p className="mt-2 text-[11px] text-[#4b5e51]">
+            <p className="relative z-10 mt-2.5 text-[11px] text-[#4b5e51]">
               {t({
                 en: "Spray Tip: Prefer calm morning or evening hours. Advice is indicative only.",
                 hi: "छिड़काव सलाह: शांत सुबह या शाम का समय चुनें। यह केवल संकेतात्मक सलाह है।",
@@ -161,35 +320,37 @@ export function SmartFarmShowcase() {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3.5">
             <Link
               href="/digital-platform"
-              className="tap-target inline-flex items-center gap-2 rounded-full bg-[#F2B705] px-7 py-3 text-sm font-bold text-[#14532D] shadow-sm transition hover:bg-[#e0a800]"
+              className="group tap-target inline-flex items-center gap-2.5 rounded-full border border-[#4D2706] bg-gradient-to-b from-[#9B5E1A] via-[#7A430D] to-[#562B05] px-7 py-3.5 text-sm font-bold text-white shadow-[0_6px_18px_-4px_rgba(86,43,5,0.48),inset_0_1px_1px_rgba(255,255,255,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#A86820] hover:via-[#864B12] hover:to-[#633207] hover:shadow-[0_10px_22px_-4px_rgba(86,43,5,0.55),inset_0_1px_1px_rgba(255,255,255,0.34)]"
             >
+              <Sprout className="h-4 w-4 text-[#B6D96B]" />
               {t({ en: "Explore Digital Platform", hi: "डिजिटल प्लेटफॉर्म देखें" })}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 text-white/95 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
               href="/weather"
-              className="tap-target inline-flex items-center gap-2 rounded-full border border-[#14532D] bg-white px-6 py-3 text-sm font-semibold text-[#14532D] transition hover:bg-[#EEF5EA]"
+              className="tap-target inline-flex items-center gap-2.5 rounded-full border border-[#2A5A2F] bg-[#FAF9F2] px-6 py-3.5 text-sm font-bold text-[#144522] shadow-[0_4px_12px_-4px_rgba(20,69,34,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EEF5EA]"
             >
+              <Calendar className="h-4 w-4 text-[#1D5B2B]" />
               {t({ en: "7-Day Farm Weather", hi: "7-दिन का मौसम देखें" })}
             </Link>
           </div>
         </div>
 
-        {/* Right Side: Orchard Video Showcase (53s auto-play on scroll, clean borderless) */}
-        <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-2xl bg-black shadow-md">
+        {/* Right Side: Orchard Video Showcase */}
+        <div className="relative z-10 lg:col-span-6">
+          <div className="relative overflow-hidden rounded-2xl border border-[#DCE6D3] bg-[#0E2A1D] shadow-lg ring-1 ring-inset ring-black/10">
             <video
               ref={videoRef}
               src="/videos/orchard-clip-3.mp4"
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               poster="/images/orchard/red-apples-cluster.jpg"
-              className="aspect-[16/10] w-full object-cover"
+              className="aspect-video w-full object-cover contrast-[1.05] saturate-[1.05]"
             />
           </div>
         </div>

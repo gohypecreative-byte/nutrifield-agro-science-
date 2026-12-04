@@ -35,13 +35,15 @@ export function Navbar() {
     <header
       className={`${
         isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
-      } z-40 transition-colors duration-300 ${
-        transparent
-          ? "border-b border-transparent bg-transparent shadow-none"
-          : "border-b border-[#DCE7D5] bg-[#FBFCF8]/95 shadow-sm backdrop-blur-md"
-      }`}
+      } z-40 px-2.5 pt-2.5 sm:px-4 lg:px-5`}
     >
-      <div className="flex w-full items-center justify-between gap-2 px-4 py-2.5 sm:px-8 lg:px-10 xl:px-14">
+      <div
+        className={`mx-auto flex w-full max-w-[1680px] items-center justify-between gap-2 rounded-full px-3.5 py-2.5 transition-all duration-300 sm:gap-3 sm:px-6 lg:px-7 xl:px-8 ${
+          transparent
+            ? "border border-transparent bg-transparent shadow-none"
+            : "border border-[#DCE7D5] bg-[#FBFCF8]/95 shadow-md backdrop-blur-md"
+        }`}
+      >
         <Link
           href="/"
           className="shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
@@ -51,14 +53,14 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1.5" aria-label="Main Navigation">
+        <nav className="hidden items-center gap-1 lg:flex xl:gap-3 2xl:gap-5" aria-label="Main Navigation">
           {NAV_PRIMARY.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors xl:px-3.5 xl:text-sm ${
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors lg:px-3 xl:px-4 xl:text-[15px] 2xl:px-5 2xl:py-2.5 2xl:text-base ${
                   transparent
                     ? active
                       ? "bg-white/20 text-white font-semibold"
@@ -80,7 +82,7 @@ export function Navbar() {
               onClick={() => setMoreOpen((v) => !v)}
               onBlur={() => setTimeout(() => setMoreOpen(false), 180)}
               aria-expanded={moreOpen}
-              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors xl:px-3.5 xl:text-sm ${
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors lg:px-3 xl:px-4 xl:text-[15px] 2xl:px-5 2xl:py-2.5 2xl:text-base ${
                 transparent
                   ? "text-white/90 hover:bg-white/15 hover:text-white"
                   : "text-[#132217] hover:bg-[#EEF5EA]/70 hover:text-[#14532D]"
@@ -162,7 +164,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#DCE7D5] bg-[#FBFCF8] px-4 py-4 lg:hidden">
+        <div className="mt-2 rounded-2xl border border-[#DCE7D5] bg-[#FBFCF8] px-4 py-4 shadow-xl lg:hidden">
           <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {NAV_ALL_PAGES.map((page) => (
               <Link
