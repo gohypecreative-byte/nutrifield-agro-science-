@@ -98,7 +98,7 @@ export function SolutionsSection() {
         <div className={`lg:col-span-6 ${revealClass("delay-100")}`}>
           <Link
             href="/soil-lab"
-            className="relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-2xl rounded-tl-[88px] bg-[#0E2A1D] p-7 text-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-12px_rgba(20,83,45,0.34)] sm:rounded-tl-[110px] sm:p-9 lg:min-h-[540px]"
+            className="relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl rounded-tl-[72px] bg-[#0E2A1D] p-6 text-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-12px_rgba(20,83,45,0.34)] sm:min-h-[420px] sm:rounded-tl-[110px] sm:p-8 lg:min-h-[500px] xl:min-h-[540px] xl:p-9"
           >
             <Image
               src="/images/orchard/soil-sprout.jpg"

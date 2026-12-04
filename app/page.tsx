@@ -138,12 +138,14 @@ export default function HomePage() {
         </div>
 
         {/* 3 Full-Bleed Photo-Overlay Process Cards */}
-        <div className="relative z-10 mt-8 grid gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7">
-          {WORKFLOW_STAGES.map((stage) => (
+        <div className="relative z-10 mt-8 grid gap-5 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7">
+          {WORKFLOW_STAGES.map((stage, idx) => (
             <Link
               key={stage.key}
               href={stage.href}
-              className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl bg-[#0E2A1D] p-6 text-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-12px_rgba(14,42,29,0.34)] sm:min-h-[390px] sm:p-7"
+              className={`group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-2xl bg-[#0E2A1D] p-6 text-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-12px_rgba(14,42,29,0.34)] sm:min-h-[340px] lg:min-h-[370px] xl:min-h-[390px] xl:p-7 ${
+                idx === 2 ? "md:col-span-2 lg:col-span-1" : ""
+              }`}
             >
               <Image
                 src={stage.image}
@@ -204,8 +206,8 @@ export default function HomePage() {
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="px-4 pt-5 pb-2 xl:px-5">
-                  <h3 className="truncate font-heading text-[15px] font-bold text-[#14532D] xl:text-base">
+                <div className="px-4 pt-4 pb-2 xl:px-5 xl:pt-5">
+                  <h3 className="font-heading text-base font-bold text-[#14532D] sm:truncate sm:text-[14px] xl:text-base">
                     {product.name}{" "}
                     <span className="text-xs font-semibold text-[#4b5e51] xl:text-sm">
                       ({product.packSize})
@@ -246,11 +248,11 @@ export default function HomePage() {
           {/* Smooth Cream Fade from Top-Left for Text Readability */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-br from-[#F9FAF4] via-[#F6F8F0]/88 to-transparent"
+            className="absolute inset-0 bg-gradient-to-b from-[#F9FAF4] via-[#F6F8F0]/90 to-[#F6F8F0]/35 sm:bg-gradient-to-br sm:from-[#F9FAF4] sm:via-[#F6F8F0]/88 sm:to-transparent"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#F9FAF4]/95 via-[#F7F9F1]/75 to-transparent lg:w-[68%]"
+            className="absolute inset-0 hidden bg-gradient-to-r from-[#F9FAF4]/95 via-[#F7F9F1]/75 to-transparent lg:block lg:w-[68%]"
           />
 
           {/* Subtle Bottom-Left Sage Wave */}

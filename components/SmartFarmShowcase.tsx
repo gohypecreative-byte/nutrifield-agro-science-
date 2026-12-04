@@ -132,7 +132,7 @@ export function SmartFarmShowcase() {
         <svg
           aria-hidden="true"
           viewBox="0 0 180 120"
-          className="pointer-events-none absolute bottom-0 left-0 z-0 h-20 w-28 opacity-90 sm:h-24 sm:w-36"
+          className="pointer-events-none absolute bottom-0 left-0 z-0 h-14 w-20 opacity-85 sm:h-24 sm:w-36 sm:opacity-90"
         >
           <defs>
             <linearGradient id="nfLeafBotA" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -320,20 +320,20 @@ export function SmartFarmShowcase() {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5">
+          <div className="flex flex-wrap items-center gap-3 pb-4 sm:pb-0 xl:gap-3.5">
             <Link
               href="/digital-platform"
-              className="group tap-target inline-flex items-center gap-2.5 rounded-full border border-[#4D2706] bg-gradient-to-b from-[#9B5E1A] via-[#7A430D] to-[#562B05] px-7 py-3.5 text-sm font-bold text-white shadow-[0_6px_18px_-4px_rgba(86,43,5,0.48),inset_0_1px_1px_rgba(255,255,255,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#A86820] hover:via-[#864B12] hover:to-[#633207] hover:shadow-[0_10px_22px_-4px_rgba(86,43,5,0.55),inset_0_1px_1px_rgba(255,255,255,0.34)]"
+              className="group tap-target inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#4D2706] bg-gradient-to-b from-[#9B5E1A] via-[#7A430D] to-[#562B05] px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_-4px_rgba(86,43,5,0.48),inset_0_1px_1px_rgba(255,255,255,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#A86820] hover:via-[#864B12] hover:to-[#633207] hover:shadow-[0_10px_22px_-4px_rgba(86,43,5,0.55),inset_0_1px_1px_rgba(255,255,255,0.34)] xl:px-7 xl:py-3.5"
             >
-              <Sprout className="h-4 w-4 text-[#B6D96B]" />
+              <Sprout className="h-4 w-4 shrink-0 text-[#B6D96B]" />
               {t({ en: "Explore Digital Platform", hi: "डिजिटल प्लेटफॉर्म देखें" })}
-              <ArrowRight className="h-4 w-4 text-white/95 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-white/95 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
               href="/weather"
-              className="tap-target inline-flex items-center gap-2.5 rounded-full border border-[#2A5A2F] bg-[#FAF9F2] px-6 py-3.5 text-sm font-bold text-[#144522] shadow-[0_4px_12px_-4px_rgba(20,69,34,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EEF5EA]"
+              className="tap-target inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#2A5A2F] bg-[#FAF9F2] px-5 py-3 text-sm font-bold text-[#144522] shadow-[0_4px_12px_-4px_rgba(20,69,34,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EEF5EA] xl:px-6 xl:py-3.5"
             >
-              <Calendar className="h-4 w-4 text-[#1D5B2B]" />
+              <Calendar className="h-4 w-4 shrink-0 text-[#1D5B2B]" />
               {t({ en: "7-Day Farm Weather", hi: "7-दिन का मौसम देखें" })}
             </Link>
           </div>

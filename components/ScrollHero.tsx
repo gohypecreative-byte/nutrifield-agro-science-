@@ -64,16 +64,10 @@ export function ScrollHero() {
       <div className="relative z-30 flex w-full flex-col justify-between gap-6 px-4 pb-10 pt-28 sm:gap-8 sm:px-8 sm:pb-12 sm:pt-36 lg:flex-row lg:items-end lg:px-12 lg:pb-14 xl:px-14">
         {/* Bottom Left: Big Headline */}
         <div className="max-w-xl lg:max-w-2xl">
-          <span className="inline-flex items-center rounded-full border border-white/25 bg-black/30 px-3.5 py-1.5 text-[11px] font-semibold text-[#FBFCF8] backdrop-blur-md sm:px-4 sm:text-xs">
+          <h1 className="font-heading text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px] xl:text-6xl">
             {t({
-              en: "Sonipat, Haryana • Science-Backed Farming",
-              hi: "सोनीपत, हरियाणा • विज्ञान-आधारित खेती",
-            })}
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-bold leading-[1.08] tracking-tight text-white sm:mt-4 sm:text-5xl lg:text-[52px] xl:text-6xl">
-            {t({
-              en: "Better crops, backed by science.",
-              hi: "विज्ञान से बेहतर फसलें।",
+              en: "Better crops, backed by science",
+              hi: "विज्ञान से बेहतर फसलें",
             })}
           </h1>
         </div>
@@ -89,14 +83,14 @@ export function ScrollHero() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/agronomy-advisory"
-              className="tap-target inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#F2B705] px-6 py-3.5 text-sm font-bold text-[#14532D] shadow-lg transition hover:bg-[#e0a800] sm:flex-initial sm:px-7"
+              className="tap-target inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F2B705] px-5 py-3.5 text-sm font-bold text-[#14532D] shadow-lg transition hover:bg-[#e0a800] sm:flex-initial sm:px-7"
             >
               {t({ en: "Get free advice", hi: "मुफ्त सलाह लें" })}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
             <Link
               href="/crop-nutrition"
-              className="tap-target inline-flex flex-1 items-center justify-center rounded-full border border-white/50 bg-white/15 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/25 sm:flex-initial sm:px-7"
+              className="tap-target inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white/50 bg-white/15 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/25 sm:flex-initial sm:px-7"
             >
               {t({ en: "See products", hi: "उत्पाद देखें" })}
             </Link>

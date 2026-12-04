@@ -41,7 +41,7 @@ export function Navbar() {
         className={`mx-auto flex w-full max-w-[1680px] items-center justify-between gap-2 rounded-full px-3.5 py-2.5 transition-all duration-300 sm:gap-3 sm:px-6 lg:px-7 xl:px-8 ${
           transparent
             ? "border border-transparent bg-transparent shadow-none"
-            : "border border-[#DCE7D5] bg-[#FBFCF8]/95 shadow-md backdrop-blur-md"
+            : "border border-transparent bg-transparent shadow-none lg:border-[#DCE7D5] lg:bg-[#FBFCF8]/95 lg:shadow-md lg:backdrop-blur-md"
         }`}
       >
         <Link
