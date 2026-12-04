@@ -6,11 +6,15 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
+const BRAND_LETTERS = "NUTRIFIELD".split("");
+
 export function ScrollHero() {
   const { t } = useLanguage();
   const [scrollY, setScrollY] = useState(0);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -18,12 +22,16 @@ export function ScrollHero() {
         setScrollY(Math.min(window.scrollY, 500));
       });
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  const scrollProgress = Math.min(scrollY / 360, 1);
 
   return (
     <section className="relative flex min-h-screen w-full flex-col justify-end overflow-hidden bg-[#0E2A1D]">
@@ -43,14 +51,29 @@ export function ScrollHero() {
         className="absolute inset-0 bg-gradient-to-b from-[#0E2A1D]/35 via-transparent to-[#0E2A1D]/92"
       />
 
-      {/* Layer 2: Giant Background Brand Typography ("NUTRIFIELD") with gentle parallax */}
+      {/* Layer 2: Giant Background Brand Typography ("NUTRIFIELD") with load + upward scroll animations */}
       <div
         aria-hidden="true"
-        style={{ transform: `translateY(${scrollY * 0.14}px)` }}
-        className="pointer-events-none absolute inset-x-0 top-[22%] z-10 flex select-none justify-center overflow-hidden sm:top-[18%] lg:top-[15%]"
+        style={{
+          transform: `translate3d(0, ${-scrollProgress * 110}px, 0) scale(${
+            1 - scrollProgress * 0.05
+          })`,
+          opacity: Math.max(0, 1 - scrollProgress * 1.15),
+        }}
+        className="pointer-events-none absolute inset-x-0 top-[22%] z-10 flex select-none justify-center overflow-hidden transition-[transform,opacity] duration-150 ease-out will-change-transform sm:top-[18%] lg:top-[15%]"
       >
-        <span className="bg-gradient-to-b from-white/95 via-white/75 to-white/10 bg-clip-text text-[15.5vw] font-black uppercase leading-none tracking-[-0.04em] text-transparent drop-shadow-sm sm:text-[14.5vw]">
-          NUTRIFIELD
+        <span className="inline-flex text-[15.5vw] font-black uppercase leading-none tracking-[-0.04em] drop-shadow-sm sm:text-[14.5vw]">
+          {BRAND_LETTERS.map((letter, idx) => (
+            <span
+              key={`${letter}-${idx}`}
+              style={{ transitionDelay: `${idx * 45}ms` }}
+              className={`inline-block bg-gradient-to-b from-white/95 via-white/75 to-white/10 bg-clip-text text-transparent transition-all duration-700 ease-out ${
+                mounted ? "translate-x-0 opacity-100" : "-translate-x-8 opacity-0"
+              }`}
+            >
+              {letter}
+            </span>
+          ))}
         </span>
       </div>
 

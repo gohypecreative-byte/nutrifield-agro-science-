@@ -86,8 +86,8 @@ export default function HomePage() {
             </span>
             <h2 className="mt-3 font-heading text-3xl font-bold text-[#14532D] sm:text-4xl lg:text-[42px]">
               {t({
-                en: "Test. Match. Nourish.",
-                hi: "जांच. मिलान. पोषण.",
+                en: "Test Match Nourish",
+                hi: "जांच मिलान पोषण",
               })}
             </h2>
             <p className="mt-2.5 max-w-2xl text-sm text-[#4b5e51] sm:text-base">
@@ -143,9 +143,8 @@ export default function HomePage() {
             <Link
               key={stage.key}
               href={stage.href}
-              className={`group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-2xl bg-[#0E2A1D] p-6 text-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-12px_rgba(14,42,29,0.34)] sm:min-h-[340px] lg:min-h-[370px] xl:min-h-[390px] xl:p-7 ${
-                idx === 2 ? "md:col-span-2 lg:col-span-1" : ""
-              }`}
+              className={`group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-2xl bg-[#0E2A1D] p-6 text-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_48px_-12px_rgba(14,42,29,0.34)] sm:min-h-[340px] lg:min-h-[370px] xl:min-h-[390px] xl:p-7 ${idx === 2 ? "md:col-span-2 lg:col-span-1" : ""
+                }`}
             >
               <Image
                 src={stage.image}
