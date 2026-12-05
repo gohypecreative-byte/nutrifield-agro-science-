@@ -35,6 +35,7 @@ export const COMPANY = {
 
 export const NAV_PRIMARY = [
   { href: "/", label: { en: "Home", hi: "होम" } },
+  { href: "/about", label: { en: "About", hi: "हमारे बारे में" } },
   { href: "/crop-nutrition", label: { en: "Products", hi: "उत्पाद" } },
   { href: "/hdp-nursery", label: { en: "HDP Nursery", hi: "HDP नर्सरी" } },
   { href: "/soil-lab", label: { en: "Soil Lab", hi: "मृदा लैब" } },
