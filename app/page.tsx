@@ -84,7 +84,7 @@ export default function HomePage() {
             <span className="inline-block rounded-full border border-[#DCE7D5] bg-white/95 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1E7A43] shadow-xs">
               {t({ en: "How Nutrifield Works", hi: "न्यूट्रीफील्ड कैसे काम करता है" })}
             </span>
-            <h2 className="mt-3 font-heading text-3xl font-bold text-[#14532D] sm:text-4xl lg:text-[42px]">
+            <h2 className="mt-3 text-3xl font-bold text-[#14532D] sm:text-4xl lg:text-[42px]">
               {t({
                 en: "Test Match Nourish",
                 hi: "जांच मिलान पोषण",
@@ -159,7 +159,7 @@ export default function HomePage() {
               />
 
               <div className="relative z-10 mt-auto space-y-2.5 pt-24">
-                <h3 className="font-heading text-2xl font-bold text-white sm:text-[26px]">
+                <h3 className="text-2xl font-bold text-white sm:text-[26px]">
                   {t(stage.title)}
                 </h3>
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#F2B705]">
@@ -176,7 +176,7 @@ export default function HomePage() {
       <section className="w-full px-4 py-12 sm:px-8 sm:py-14 lg:px-12 xl:px-14">
         <div className="flex flex-col gap-4 border-b border-[#DCE7D5] pb-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="font-heading text-3xl font-bold text-[#14532D] sm:text-4xl">
+            <h2 className="text-3xl font-bold text-[#14532D] sm:text-4xl">
               {t({ en: "Precision Crop Nutrition & PGRs", hi: "सटीक फसल पोषण एवं PGR उत्पाद" })}
             </h2>
           </div>
@@ -206,7 +206,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="px-4 pt-4 pb-2 xl:px-5 xl:pt-5">
-                  <h3 className="font-heading text-base font-bold text-[#14532D] sm:truncate sm:text-[14px] xl:text-base">
+                  <h3 className="text-base font-bold text-[#14532D] sm:truncate sm:text-[14px] xl:text-base">
                     {product.name}{" "}
                     <span className="text-xs font-semibold text-[#4b5e51] xl:text-sm">
                       ({product.packSize})
@@ -273,7 +273,7 @@ export default function HomePage() {
 
           {/* Left Content */}
           <div className="relative z-10 max-w-xl space-y-3 pb-10 lg:pb-14">
-            <h2 className="font-heading text-3xl font-bold leading-tight text-[#14532D] sm:text-4xl lg:text-[40px]">
+            <h2 className="text-3xl font-bold leading-tight text-[#14532D] sm:text-4xl lg:text-[40px]">
               {t({
                 en: "Ready to plan your next harvest with science?",
                 hi: "क्या आप विज्ञान के साथ अपनी अगली फसल की योजना बनाने के लिए तैयार हैं?",

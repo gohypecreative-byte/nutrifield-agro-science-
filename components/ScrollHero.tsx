@@ -87,7 +87,7 @@ export function ScrollHero() {
       <div className="relative z-30 flex w-full flex-col justify-between gap-6 px-4 pb-10 pt-28 sm:gap-8 sm:px-8 sm:pb-12 sm:pt-36 lg:flex-row lg:items-end lg:px-12 lg:pb-14 xl:px-14">
         {/* Bottom Left: Big Headline */}
         <div className="max-w-xl lg:max-w-2xl">
-          <h1 className="font-heading text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px] xl:text-6xl">
+          <h1 className="text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px] xl:text-6xl">
             {t({
               en: "Better crops, backed by science",
               hi: "विज्ञान से बेहतर फसलें",
@@ -106,14 +106,14 @@ export function ScrollHero() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/agronomy-advisory"
-              className="tap-target inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F2B705] px-5 py-3.5 text-sm font-bold text-[#14532D] shadow-lg transition hover:bg-[#e0a800] sm:flex-initial sm:px-7"
+              className="tap-target inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-b from-[#18C6FF] to-[#0073E6] px-5 py-3.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110 sm:flex-initial sm:px-7"
             >
               {t({ en: "Get free advice", hi: "मुफ्त सलाह लें" })}
               <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
             <Link
               href="/crop-nutrition"
-              className="tap-target inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white/50 bg-white/15 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/25 sm:flex-initial sm:px-7"
+              className="tap-target inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-b from-[#C8F028] to-[#65B812] px-5 py-3.5 text-sm font-bold text-[#14532D] shadow-lg transition hover:brightness-105 sm:flex-initial sm:px-7"
             >
               {t({ en: "See products", hi: "उत्पाद देखें" })}
             </Link>

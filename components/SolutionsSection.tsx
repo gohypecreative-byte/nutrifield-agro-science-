@@ -75,7 +75,7 @@ export function SolutionsSection() {
           "delay-0"
         )}`}
       >
-        <h2 className="min-w-0 font-heading text-2xl font-bold leading-tight text-[#14532D] sm:text-3xl lg:text-[28px] xl:text-[34px] 2xl:text-[38px] xl:whitespace-nowrap">
+        <h2 className="min-w-0 text-2xl font-bold leading-tight text-[#14532D] sm:text-3xl lg:text-[28px] xl:text-[34px] 2xl:text-[38px] xl:whitespace-nowrap">
           {t({
             en: "Key solutions for a healthier, higher-yield farm",
             hi: "स्वस्थ और अधिक उपज वाले खेत के लिए मुख्य समाधान",
@@ -113,7 +113,7 @@ export function SolutionsSection() {
           />
 
           <div className="relative z-10 mt-auto pt-28">
-            <h3 className="font-heading text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[42px]">
+            <h3 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[42px]">
               {t({ en: "Test your soil", hi: "मिट्टी की जांच करें" })}
             </h3>
             <p className="mt-2.5 text-sm text-white/90 sm:text-base">
@@ -159,7 +159,7 @@ export function SolutionsSection() {
                 </svg>
 
                 <div className="relative z-10">
-                  <h3 className="font-heading text-xl font-bold leading-snug text-[#143A24] sm:text-2xl lg:text-[22px] xl:text-[28px]">
+                  <h3 className="text-xl font-bold leading-snug text-[#143A24] sm:text-2xl lg:text-[22px] xl:text-[28px]">
                     {t({
                       en: "Ask AI about any crop",
                       hi: "फसल के बारे में AI से पूछें",
@@ -201,7 +201,7 @@ export function SolutionsSection() {
               />
 
               <div className="relative z-10 mt-auto pt-14">
-                <h3 className="font-heading text-xl font-bold leading-tight text-white xl:text-2xl">
+                <h3 className="text-xl font-bold leading-tight text-white xl:text-2xl">
                   {t({ en: "Nursery and plants", hi: "नर्सरी और पौधे" })}
                 </h3>
                 <p className="mt-1.5 text-xs text-white/90 sm:text-sm">
@@ -236,7 +236,7 @@ export function SolutionsSection() {
               />
 
               <div className="relative z-10 mt-auto pt-14">
-                <h3 className="font-heading text-xl font-bold leading-tight text-white xl:text-2xl">
+                <h3 className="text-xl font-bold leading-tight text-white xl:text-2xl">
                   {t({ en: "Farmer stories", hi: "किसान कहानियां" })}
                 </h3>
                 <p className="mt-1.5 text-xs text-white/90 sm:text-sm">

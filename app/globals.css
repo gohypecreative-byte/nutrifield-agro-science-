@@ -42,7 +42,7 @@ body {
 }
 
 h1, h2, h3, .font-heading {
-  font-family: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+  font-family: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
 }
 
 /* Minimum 48px accessible tap targets for interactive controls */

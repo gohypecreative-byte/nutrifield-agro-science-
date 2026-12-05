@@ -200,7 +200,7 @@ export function SmartFarmShowcase() {
         {/* Left Side: Smart Farm Info + Integrated Live Weather Strip */}
         <div className="relative z-10 space-y-6 lg:col-span-6">
           <div>
-            <h2 className="font-heading text-3xl font-bold leading-tight text-[#14532D] sm:text-4xl">
+            <h2 className="text-3xl font-bold leading-tight text-[#14532D] sm:text-4xl">
               {t({
                 en: "Your Farm, Soil & Weather in One Place",
                 hi: "आपका खेत, मिट्टी और मौसम — सब एक जगह",
@@ -270,7 +270,7 @@ export function SmartFarmShowcase() {
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 border-r border-[#DCE4CE] pr-3 text-xs font-bold text-[#2F7BE8]">
                 <CloudSun className="h-4 w-4" />
-                {t({ en: "Live Farm Weather (Open-Meteo)", hi: "लाइव खेत मौसम (Open-Meteo)" })}
+                {t({ en: "Live Farm Weather", hi: "लाइव खेत मौसम" })}
               </span>
               <div className="inline-flex rounded-full border border-[#E4D8BC] bg-[#FBF3DE] p-0.5 text-xs font-semibold shadow-2xs">
                 {(["Shimla", "Sonipat"] as const).map((city) => (
@@ -294,7 +294,7 @@ export function SmartFarmShowcase() {
               <div className="relative z-10 mt-3 h-6 w-48 animate-pulse rounded bg-white/80" />
             ) : weather ? (
               <div className="relative z-10 mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                <span className="border-r border-[#DCE4CE] pr-4 font-heading text-2xl font-bold text-[#14532D]">
+                <span className="border-r border-[#DCE4CE] pr-4 text-2xl font-bold text-[#14532D]">
                   {Math.round(weather.temperature)}°C
                 </span>
                 <span className="font-bold text-[#1E5E2F]">{weather.condition}</span>

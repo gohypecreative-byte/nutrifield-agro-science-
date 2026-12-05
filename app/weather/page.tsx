@@ -149,7 +149,7 @@ export default function WeatherPage() {
                     })}
               </p>
               <p className="mt-3 text-[11px] text-[#4b5e51]">
-                Weather data by Open-Meteo • Updated: {new Date(data.updatedAt).toLocaleString()}
+                Updated: {new Date(data.updatedAt).toLocaleString()}
                 {data.fallback ? " (Cached fallback)" : ""}
               </p>
             </div>

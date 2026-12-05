@@ -103,7 +103,6 @@ export function HomeWeatherTeaser() {
                   {weather.humidity}% RH
                 </span>
               )}
-              <span className="ml-auto text-[11px] text-[#4b5e51]">Open-Meteo</span>
             </div>
           </div>
         ) : (
