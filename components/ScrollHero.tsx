@@ -227,7 +227,6 @@ export function ScrollHero() {
               href="#tech"
               className="tap-target inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F4B400] px-7 py-3.5 text-sm font-bold text-[#0F4D22] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#e5a800]"
             >
-            >
               {t({ en: "Explore Technologies", hi: "तकनीक देखें" })}
               <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
@@ -235,7 +234,6 @@ export function ScrollHero() {
               type="button"
               onClick={handleReplay}
               className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/35 px-4 py-3.5 text-xs font-semibold text-white/90 backdrop-blur-md transition hover:bg-white/15"
-            >
             >
               <RotateCcw className="h-3.5 w-3.5" />
               {t({ en: "Replay", hi: "फिर देखें" })}
