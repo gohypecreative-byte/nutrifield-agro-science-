@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Activity, ArrowRight, Droplets, RotateCcw, Sprout, Timer } from "lucide-react";
+import { Activity, ArrowRight, Droplets, Sprout, Timer } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function ScrollHero() {
@@ -82,6 +82,14 @@ export function ScrollHero() {
       v1.play().catch(() => {});
     }
   };
+
+  useEffect(() => {
+    if (!contentRevealed) return;
+    const replayTimer = setTimeout(() => {
+      handleReplay();
+    }, 10000);
+    return () => clearTimeout(replayTimer);
+  }, [contentRevealed]);
 
   const scrollProgress = Math.min(scrollY / 360, 1);
 
@@ -230,14 +238,6 @@ export function ScrollHero() {
               {t({ en: "Explore Technologies", hi: "तकनीक देखें" })}
               <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
-            <button
-              type="button"
-              onClick={handleReplay}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-black/35 px-4 py-3.5 text-xs font-semibold text-white/90 backdrop-blur-md transition hover:bg-white/15"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              {t({ en: "Replay", hi: "फिर देखें" })}
-            </button>
           </div>
         </div>
 
