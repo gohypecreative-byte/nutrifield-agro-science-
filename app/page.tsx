@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { ScrollHero } from "@/components/ScrollHero";
+import { StatsStrip } from "@/components/StatsStrip";
 import { SolutionsSection } from "@/components/SolutionsSection";
 import { SmartFarmShowcase } from "@/components/SmartFarmShowcase";
 import { useLanguage } from "@/context/LanguageContext";
@@ -56,6 +57,9 @@ export default function HomePage() {
     <div className="bg-[#FBFCF8]">
       {/* 1. Scroll-Scrubbed Hero */}
       <ScrollHero />
+
+      {/* 1b. Stats Strip (2.3) */}
+      <StatsStrip />
 
       {/* 2. Key Solutions Bento Section */}
       <SolutionsSection />

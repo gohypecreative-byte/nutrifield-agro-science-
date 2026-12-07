@@ -73,11 +73,44 @@ h1, h2, h3, .font-heading {
   animation: nf-fade-up 0.6s ease-out both;
 }
 
+@keyframes nf-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-nf-marquee {
+  animation: nf-marquee 28s linear infinite;
+}
+
+.animate-nf-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes nf-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-nf-float {
+  animation: nf-float 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-nf-fade {
+  .animate-nf-fade,
+  .animate-nf-marquee,
+  .animate-nf-float {
     animation: none;
   }
 }

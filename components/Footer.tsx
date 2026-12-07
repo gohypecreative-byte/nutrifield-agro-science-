@@ -14,7 +14,6 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
-import { NutrifieldLogo } from "./NutrifieldLogo";
 import { COMPANY, NAV_ALL_PAGES } from "@/data/company";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -83,7 +82,21 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand & Registered Details */}
           <div className="space-y-4 lg:col-span-3">
-            <NutrifieldLogo light />
+            <div className="flex items-center gap-3.5">
+              <Image
+                src="/images/blueprint/smart-farmers-badge.png"
+                alt="Nutrifield Smart Farmers"
+                width={84}
+                height={84}
+                className="h-20 w-20 shrink-0 rounded-full object-cover shadow-md ring-2 ring-[#A3D65C]/40"
+              />
+              <div>
+                <p className="font-heading text-lg font-bold text-white">Nutrifield</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A3D65C]">
+                  Agro Science
+                </p>
+              </div>
+            </div>
             <p className="text-sm leading-relaxed text-[#dce7d5]/85">
               {t({
                 en: "Science-backed crop nutrition, periodic Lab-to-Soil testing, certified virus-free HDP saplings, and digital farm advisory.",
