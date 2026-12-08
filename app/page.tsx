@@ -16,32 +16,32 @@ const CTA_FLOATING_CARDS = [
     href: "/soil-lab",
     image: "/images/blueprint/cta-test-your-soil.png",
     title: { en: "Test your soil", hi: "मिट्टी की जांच करें" },
-    width: 953,
-    height: 281,
+    width: 945,
+    height: 276,
     delay: "0s",
   },
   {
     href: "/ai-agriculture",
     image: "/images/blueprint/cta-ask-ai.png",
     title: { en: "Ask AI about any crop", hi: "फसल के बारे में AI से पूछें" },
-    width: 956,
-    height: 286,
+    width: 946,
+    height: 278,
     delay: "0.6s",
   },
   {
     href: "/hdp-nursery",
     image: "/images/blueprint/cta-nursery-and-plants.png",
     title: { en: "Nursery and plants", hi: "नर्सरी और पौधे" },
-    width: 954,
-    height: 287,
+    width: 944,
+    height: 278,
     delay: "1.2s",
   },
   {
     href: "/farmers-centre",
     image: "/images/blueprint/cta-farmer-stories.png",
     title: { en: "Farmer stories", hi: "किसान कहानियां" },
-    width: 957,
-    height: 291,
+    width: 945,
+    height: 284,
     delay: "1.8s",
   },
 ];
@@ -259,17 +259,17 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 shrink-0 sm:gap-3.5">
               <Link
                 href="/soil-lab"
-                className="group tap-target inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#FAD02C] to-[#F2B705] px-7 py-3.5 text-sm font-bold text-[#132217] shadow-[0_6px_18px_-4px_rgba(242,183,5,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-4px_rgba(242,183,5,0.62)] sm:flex-initial"
+                className="group tap-target inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-b from-[#FAD02C] to-[#F2B705] px-4 py-3 text-xs font-bold text-[#132217] shadow-[0_6px_18px_-4px_rgba(242,183,5,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-4px_rgba(242,183,5,0.62)] sm:flex-initial sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm"
               >
                 {t({ en: "Book Soil Test", hi: "मृदा जांच बुक करें" })}
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/contact"
-                className="tap-target inline-flex flex-1 items-center justify-center rounded-full border border-[#14532D] bg-white/95 px-7 py-3.5 text-sm font-bold text-[#14532D] shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#14532D] hover:text-white sm:flex-initial"
+                className="tap-target inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-[#14532D] bg-white/95 px-4 py-3 text-xs font-bold text-[#14532D] shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#14532D] hover:text-white sm:flex-initial sm:px-7 sm:py-3.5 sm:text-sm"
               >
                 {t({ en: "Contact Us", hi: "संपर्क करें" })}
               </Link>
@@ -284,7 +284,7 @@ export default function HomePage() {
                 href={card.href}
                 aria-label={t(card.title)}
                 style={{ animationDelay: card.delay }}
-                className="animate-nf-float group block overflow-hidden rounded-2xl shadow-[0_14px_30px_-10px_rgba(15,77,34,0.22)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_38px_-10px_rgba(15,77,34,0.3)]"
+                className="animate-nf-float group block overflow-hidden rounded-[14px] shadow-[0_14px_30px_-10px_rgba(15,77,34,0.22)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_38px_-10px_rgba(15,77,34,0.3)]"
               >
                 <Image
                   src={card.image}
@@ -292,7 +292,7 @@ export default function HomePage() {
                   width={card.width}
                   height={card.height}
                   sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 23vw"
-                  className="block h-auto w-full scale-[1.03] object-cover transition-transform duration-300 group-hover:scale-[1.05]"
+                  className="block h-auto w-full scale-[1.04] object-cover transition-transform duration-300 group-hover:scale-[1.06]"
                 />
               </Link>
             ))}

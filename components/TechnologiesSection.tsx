@@ -93,20 +93,25 @@ export function TechnologiesSection() {
               style={{
                 transitionDelay: visible ? `${idx * 130}ms` : "0ms",
               }}
-              className={`overflow-hidden rounded-2xl shadow-[0_8px_24px_-8px_rgba(15,77,34,0.14)] transition-all duration-700 ease-out hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-12px_rgba(15,77,34,0.28)] ${
+              className={`transition-all duration-700 ease-out hover:-translate-y-2 hover:scale-[1.03] ${
                 visible
                   ? "translate-x-0 opacity-100"
                   : "-translate-x-12 opacity-0"
               }`}
             >
-              <Image
-                src={card.src}
-                alt={card.alt}
-                width={card.width}
-                height={card.height}
-                sizes="19vw"
-                className="block h-auto w-full object-contain"
-              />
+              <div
+                style={{ animationDelay: `${idx * 0.4}s` }}
+                className="animate-nf-float overflow-hidden rounded-2xl shadow-[0_8px_24px_-8px_rgba(15,77,34,0.14)] transition-shadow duration-300 hover:shadow-[0_20px_40px_-12px_rgba(15,77,34,0.3)]"
+              >
+                <Image
+                  src={card.src}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  sizes="19vw"
+                  className="block h-auto w-full object-contain"
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -142,20 +147,25 @@ export function TechnologiesSection() {
               style={{
                 transitionDelay: visible ? `${idx * 110}ms` : "0ms",
               }}
-              className={`overflow-hidden rounded-2xl shadow-[0_8px_22px_-8px_rgba(15,77,34,0.14)] transition-all duration-700 ease-out ${
+              className={`transition-all duration-700 ease-out hover:-translate-y-1.5 ${
                 visible
                   ? "translate-x-0 opacity-100"
                   : "-translate-x-10 opacity-0"
               }`}
             >
-              <Image
-                src={card.src}
-                alt={card.alt}
-                width={card.width}
-                height={card.height}
-                sizes="(max-width: 640px) 92vw, 45vw"
-                className="block h-auto w-full object-contain"
-              />
+              <div
+                style={{ animationDelay: `${idx * 0.4}s` }}
+                className="animate-nf-float overflow-hidden rounded-2xl shadow-[0_8px_22px_-8px_rgba(15,77,34,0.14)] transition-shadow duration-300 hover:shadow-[0_18px_34px_-10px_rgba(15,77,34,0.26)]"
+              >
+                <Image
+                  src={card.src}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  sizes="(max-width: 640px) 92vw, 45vw"
+                  className="block h-auto w-full object-contain"
+                />
+              </div>
             </div>
           ))}
         </div>

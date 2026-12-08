@@ -459,7 +459,7 @@ export default function AboutPage() {
         </div>
 
         {/* Pillars & Collaborations */}
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
           {[
             {
               icon: Award,
@@ -490,15 +490,23 @@ export default function AboutPage() {
             return (
               <div
                 key={item.title.en}
-                className="nf-card border border-[#DCE7D5] bg-white p-6 shadow-2xs"
+                className="group relative overflow-hidden rounded-3xl border border-[#DCE7D5] bg-white p-7 shadow-[0_12px_30px_-12px_rgba(15,77,34,0.14)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1E7B34]/40 hover:shadow-[0_20px_40px_-12px_rgba(15,77,34,0.22)]"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F4EA] text-[#1E7B34]">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1E7B34] via-[#6BBF3B] to-[#F4B400]"
+                />
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F4EA] text-[#1E7B34] transition-colors group-hover:bg-[#1E7B34] group-hover:text-white">
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-4 font-heading text-xl font-bold text-[#0F4D22]">
+                <h3 className="mt-4 font-['Poppins'] text-xl font-bold text-[#0F4D22]">
                   {t(item.title)}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4b5e51]">
+                <div
+                  className="mt-2 h-0.5 w-10 rounded-full bg-[#F4B400]"
+                  aria-hidden="true"
+                />
+                <p className="mt-3 text-sm leading-relaxed text-[#3D4F42]">
                   {t(item.desc)}
                 </p>
               </div>
@@ -506,43 +514,42 @@ export default function AboutPage() {
           })}
         </div>
 
-        {/* Bottom CTA with Orchard Backdrop */}
-        <div className="relative mt-12 overflow-hidden rounded-3xl border border-[#DCE7D5] bg-[#0F4D22] p-6 text-white shadow-lg sm:p-8">
+        {/* Bottom CTA with Orchard Backdrop (No Left Icon) */}
+        <div className="relative mt-12 overflow-hidden rounded-3xl border border-[#1E7B34]/30 bg-[#0F4D22] p-7 text-white shadow-[0_20px_44px_-14px_rgba(15,77,34,0.4)] sm:p-10">
           <Image
             src="/images/orchard/apples-sunlit.jpg"
             alt=""
             fill
             sizes="100vw"
             aria-hidden="true"
-            className="object-cover opacity-25"
+            className="object-cover object-center opacity-35"
           />
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-[#F4B400] backdrop-blur-sm">
-                <Sprout className="h-7 w-7" />
-              </div>
-              <div>
-                <p className="font-heading text-xl font-bold text-white">
-                  {t({
-                    en: "Want to partner or visit our team?",
-                    hi: "साझेदारी करना चाहते हैं या मिलना चाहते हैं?",
-                  })}
-                </p>
-                <p className="mt-0.5 text-xs text-[#E8F4EA]/90">
-                  {t(COMPANY.regionalHub)}
-                </p>
-              </div>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#0B3B19]/95 via-[#0F4D22]/80 to-[#1E7B34]/65"
+          />
+          <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-['Poppins'] text-2xl font-bold leading-snug text-white sm:text-3xl">
+                {t({
+                  en: "Want to partner or visit our team?",
+                  hi: "साझेदारी करना चाहते हैं या मिलना चाहते हैं?",
+                })}
+              </p>
+              <p className="mt-1.5 text-sm text-[#E8F4EA]/90">
+                {t(COMPANY.regionalHub)}
+              </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3.5 shrink-0">
               <Link
                 href="/careers"
-                className="rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="tap-target inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
                 {t({ en: "Careers & Partnerships", hi: "करियर एवं साझेदारी" })}
               </Link>
               <Link
                 href="/contact"
-                className="rounded-full bg-[#F4B400] px-5 py-2.5 text-sm font-bold text-[#0F4D22] transition hover:bg-[#e5a800]"
+                className="tap-target inline-flex items-center justify-center rounded-full bg-[#F4B400] px-7 py-3 text-sm font-bold text-[#0F4D22] shadow-[0_8px_20px_-6px_rgba(244,180,0,0.55)] transition hover:-translate-y-0.5 hover:bg-[#e5a800]"
               >
                 {t({ en: "Contact Us", hi: "संपर्क करें" })}
               </Link>
