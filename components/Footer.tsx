@@ -147,8 +147,7 @@ export function Footer() {
 
           {/* Column 4: Contact & Office + Stay Updated */}
           <div className="space-y-3.5 text-sm lg:col-span-4 lg:border-l lg:border-white/10 lg:pl-6">
-            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#A3D65C]">
-              <MapPin className="h-4 w-4 shrink-0" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#A3D65C]">
               {t({ en: "Contact & Office", hi: "संपर्क एवं कार्यालय" })}
             </h3>
             <p className="flex items-start gap-2.5 text-xs leading-relaxed text-[#dce7d5]/90 sm:text-sm">
@@ -181,8 +180,7 @@ export function Footer() {
               className="mt-4 flex flex-col gap-3 rounded-2xl border border-white/20 bg-[#123820]/70 p-3.5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-                  <Leaf className="h-3.5 w-3.5 text-[#A3D65C]" />
+                <div className="text-xs font-bold text-white">
                   {t({ en: "Stay Updated", hi: "अपडेट रहें" })}
                 </div>
                 <p className="mt-0.5 text-[11px] text-[#dce7d5]/80">

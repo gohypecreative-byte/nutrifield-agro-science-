@@ -28,15 +28,16 @@ export function AboutPreviewSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative w-full overflow-x-clip bg-gradient-to-b from-white via-[#FCFDFB] to-[#F4F8F4] px-4 pt-20 pb-16 sm:px-8 sm:pt-24 sm:pb-20 lg:px-12 lg:pt-16 xl:px-14">
-      {/* Top-Left Larger Animated Leaves Branch overlapping up into StatsStrip (stem tucked off-screen) */}
+    <section className="relative w-full overflow-x-clip bg-gradient-to-b from-white via-[#FCFDFB] to-[#F4F8F4] px-4 pt-24 pb-16 sm:px-8 sm:pt-32 sm:pb-20 lg:px-12 lg:pt-32 xl:px-14">
+      {/* Top-Left Animated Dewy Apple Branch */}
       <Image
-        src="/images/blueprint/about-leaves-branch.png"
+        src="/images/blueprint/animated-dewy-apple-branch.gif"
         alt=""
-        width={480}
-        height={240}
+        width={360}
+        height={359}
+        unoptimized
         aria-hidden="true"
-        className="animate-nf-float pointer-events-none absolute -left-12 -top-2 z-30 h-24 w-auto -scale-x-100 object-contain drop-shadow-[0_12px_24px_rgba(15,77,34,0.24)] sm:-left-20 sm:-top-14 sm:h-36 lg:-left-24 lg:-top-16 lg:h-52"
+        className="pointer-events-none absolute -left-4 -top-10 z-30 h-32 w-auto -scale-x-100 object-contain drop-shadow-[0_12px_24px_rgba(15,77,34,0.24)] sm:-left-8 sm:-top-16 sm:h-48 lg:-left-10 lg:-top-24 lg:h-60"
       />
 
       {/* Subtle Bottom Rolling Sage Hills */}
@@ -56,7 +57,7 @@ export function AboutPreviewSection() {
         />
       </svg>
 
-      <div className="relative z-20 grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="relative z-20 grid w-full items-start gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Content */}
         <div className="space-y-6 lg:col-span-6">
           <div>
@@ -64,7 +65,7 @@ export function AboutPreviewSection() {
               {t({ en: "About Nutrifield", hi: "न्यूट्रीफील्ड के बारे में" })}
             </span>
 
-            <h2 className="mt-4 font-sans text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0B3B19] sm:text-4xl lg:text-[42px]">
+            <h2 className="section-heading mt-4 font-['Poppins'] text-[28px] md:text-[36px] lg:text-[48px] font-bold text-[#0F4D22] leading-[1.2] tracking-[-0.5px] text-left">
               {t({
                 en: "Farming that treats every square meter differently",
                 hi: "खेती जो हर वर्ग मीटर की अलग देखभाल करे",

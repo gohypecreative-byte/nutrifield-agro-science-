@@ -10,35 +10,38 @@ import { AboutPreviewSection } from "@/components/AboutPreviewSection";
 import { TechnologiesSection } from "@/components/TechnologiesSection";
 import { SmartFarmShowcase } from "@/components/SmartFarmShowcase";
 import { useLanguage } from "@/context/LanguageContext";
-import { PRODUCTS } from "@/data/products";
 
 const CTA_FLOATING_CARDS = [
   {
     href: "/soil-lab",
-    image: "/images/orchard/soil-sprout.jpg",
+    image: "/images/blueprint/cta-test-your-soil.png",
     title: { en: "Test your soil", hi: "मिट्टी की जांच करें" },
-    sub: { en: "SOC, NPK & leaf lab analysis", hi: "कार्बन, NPK और पत्ती लैब जांच" },
+    width: 953,
+    height: 288,
     delay: "0s",
   },
   {
     href: "/ai-agriculture",
-    image: "/images/orchard/ai-drone-weather.jpg",
+    image: "/images/blueprint/cta-ask-ai.png",
     title: { en: "Ask AI about any crop", hi: "फसल के बारे में AI से पूछें" },
-    sub: { en: "Guided crop & weather check", hi: "निर्देशित फसल एवं मौसम जांच" },
+    width: 958,
+    height: 287,
     delay: "0.6s",
   },
   {
     href: "/hdp-nursery",
-    image: "/images/orchard/nursery-blossom-pots.jpg",
+    image: "/images/blueprint/cta-nursery-and-plants.png",
     title: { en: "Nursery and plants", hi: "नर्सरी और पौधे" },
-    sub: { en: "Virus-free HDP clonal rootstocks", hi: "वायरस-मुक्त HDP क्लोनल पौधे" },
+    width: 958,
+    height: 295,
     delay: "1.2s",
   },
   {
     href: "/farmers-centre",
-    image: "/images/orchard/indian-farmer-orchard.jpg",
+    image: "/images/blueprint/cta-farmer-stories.png",
     title: { en: "Farmer stories", hi: "किसान कहानियां" },
-    sub: { en: "Field guides, calendar & results", hi: "फील्ड गाइड, कैलेंडर एवं परिणाम" },
+    width: 958,
+    height: 297,
     delay: "1.8s",
   },
 ];
@@ -86,12 +89,12 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="bg-[#FBFCF8]">
-      {/* 1. Scroll-Scrubbed Hero */}
-      <ScrollHero />
-
-      {/* 1b. Stats Strip (2.3) */}
-      <StatsStrip />
+    <div className="flex flex-col gap-8 bg-[#FBFCF8] pb-12 sm:gap-10 sm:pb-14 lg:gap-12 lg:pb-16">
+      {/* 1. Scroll-Scrubbed Hero + Stats Strip */}
+      <div>
+        <ScrollHero />
+        <StatsStrip />
+      </div>
 
       {/* 2.4 About Preview */}
       <AboutPreviewSection />
@@ -123,7 +126,7 @@ export default function HomePage() {
             <span className="inline-block rounded-full border border-[#DCE7D5] bg-white/95 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1E7A43] shadow-xs">
               {t({ en: "How Nutrifield Works", hi: "न्यूट्रीफील्ड कैसे काम करता है" })}
             </span>
-            <h2 className="mt-3 text-3xl font-bold text-[#14532D] sm:text-4xl lg:text-[42px]">
+            <h2 className="section-heading mt-3 font-['Poppins'] text-[28px] md:text-[36px] lg:text-[48px] font-bold text-[#0F4D22] leading-[1.2] tracking-[-0.5px] text-left">
               {t({
                 en: "Test Match Nourish",
                 hi: "जांच मिलान पोषण",
@@ -211,116 +214,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Popular Products (Full-Width, Compact & Professional) */}
-      <section className="w-full px-4 py-12 sm:px-8 sm:py-14 lg:px-12 xl:px-14">
-        <div className="flex flex-col gap-4 border-b border-[#DCE7D5] pb-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 className="text-3xl font-bold text-[#14532D] sm:text-4xl">
-              {t({ en: "Precision Crop Nutrition & PGRs", hi: "सटीक फसल पोषण एवं PGR उत्पाद" })}
-            </h2>
-          </div>
-          <Link
-            href="/crop-nutrition"
-            className="tap-target inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#14532D] bg-white px-6 py-2.5 text-sm font-bold text-[#14532D] transition hover:bg-[#14532D] hover:text-white"
-          >
-            {t({ en: "View all products", hi: "सभी उत्पाद देखें" })}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCTS.slice(0, 4).map((product) => (
-            <div
-              key={product.id}
-              className="nf-card group flex flex-col justify-between overflow-hidden bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-lg"
-            >
-              <div>
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF5EA]">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="px-4 pt-4 pb-2 xl:px-5 xl:pt-5">
-                  <h3 className="text-base font-bold text-[#14532D] sm:truncate sm:text-[14px] xl:text-base">
-                    {product.name}{" "}
-                    <span className="text-xs font-semibold text-[#4b5e51] xl:text-sm">
-                      ({product.packSize})
-                    </span>
-                  </h3>
-                </div>
-              </div>
-              <div className="px-5 pb-5 pt-2">
-                <Link
-                  href={`/crop-nutrition#${product.id}`}
-                  className="tap-target flex w-full items-center justify-center gap-1.5 rounded-full bg-[#EEF5EA] px-4 py-2.5 text-sm font-bold text-[#14532D] transition hover:bg-[#14532D] hover:text-white"
-                >
-                  {t({ en: "Composition & Dose", hi: "संरचना और मात्रा देखें" })}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* 5. Unified Smart Farm, Live Weather & Orchard Video Showcase */}
       <SmartFarmShowcase />
 
       {/* 6. Full-Width Harvest Planning CTA Banner with 4 Floating Solution Cards */}
-      <section className="w-full px-4 py-12 pb-20 sm:px-8 sm:py-14 md:pb-16 lg:px-12 xl:px-14">
+      <section className="w-full px-4 py-8 pb-12 sm:px-8 sm:py-10 md:pb-8 lg:px-12 xl:px-14">
         <div className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-[#DCE7D5] bg-[#F7F9F1] p-6 shadow-[0_14px_40px_-14px_rgba(20,83,45,0.14)] sm:p-10 lg:p-12">
-          {/* Background Sprout & Sunlit Soil Photo */}
+          {/* Background Banner Image */}
           <Image
-            src="/images/orchard/soil-sprout.jpg"
+            src="/images/blueprint/last-section-banner.png"
             alt=""
             fill
             sizes="100vw"
             aria-hidden="true"
-            className="object-cover object-[center_72%]"
+            className="object-cover object-center"
           />
 
-          {/* Smooth Cream Fade from Top-Left for Text Readability */}
+          {/* Subtle Left Readability Fade on small screens */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#F9FAF4] via-[#F6F8F0]/90 to-[#F6F8F0]/55 sm:bg-gradient-to-br sm:from-[#F9FAF4] sm:via-[#F6F8F0]/88 sm:to-[#F6F8F0]/45"
+            className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/35 to-transparent lg:hidden"
           />
-
-          {/* Subtle Bottom-Left Sage Wave */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 600 120"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-0 left-0 h-20 w-[65%] sm:h-24"
-          >
-            <path
-              d="M0,45 C140,15 280,85 460,120 L0,120 Z"
-              className="fill-[#7FA056]/25"
-            />
-            <path
-              d="M0,78 C160,55 300,100 420,120 L0,120 Z"
-              className="fill-[#4E7428]/20"
-            />
-          </svg>
 
           {/* Top Row: Heading & CTA Buttons */}
           <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-xl space-y-3">
-              <h2 className="text-3xl font-bold leading-tight text-[#14532D] sm:text-4xl lg:text-[40px]">
-                {t({
-                  en: "Ready to plan your next harvest with science?",
-                  hi: "क्या आप विज्ञान के साथ अपनी अगली फसल की योजना बनाने के लिए तैयार हैं?",
-                })}
-              </h2>
-              <p className="text-sm leading-relaxed text-[#4b5e51] sm:text-base">
-                {t({
-                  en: "Book a Lab-to-Soil test, request virus-free HDP saplings, or speak directly with our agronomy team.",
-                  hi: "मृदा जांच बुक करें, वायरस-मुक्त HDP पौधे मांगें, या हमारे कृषि विशेषज्ञों से बात करें।",
-                })}
-              </p>
+            <div className="flex max-w-xl items-start gap-3.5">
+              <span
+                className="mt-1.5 h-10 w-1.5 shrink-0 rounded-full bg-[#F4B400] md:h-12 lg:h-14"
+                aria-hidden="true"
+              />
+              <div className="space-y-3">
+                <h2 className="section-heading font-['Poppins'] text-[28px] md:text-[36px] lg:text-[48px] font-bold text-[#0F4D22] leading-[1.2] tracking-[-0.5px] text-left">
+                  {t({
+                    en: "Ready to plan your next harvest with science?",
+                    hi: "क्या आप विज्ञान के साथ अपनी अगली फसल की योजना बनाने के लिए तैयार हैं?",
+                  })}
+                </h2>
+                <p className="text-sm leading-relaxed text-[#3D4F42] sm:text-base">
+                  {t({
+                    en: "Book a Lab-to-Soil test, request virus-free HDP saplings, or speak directly with our agronomy team.",
+                    hi: "मृदा जांच बुक करें, वायरस-मुक्त HDP पौधे मांगें, या हमारे कृषि विशेषज्ञों से बात करें।",
+                  })}
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3.5 shrink-0">
@@ -346,30 +282,18 @@ export default function HomePage() {
               <Link
                 key={card.href}
                 href={card.href}
+                aria-label={t(card.title)}
                 style={{ animationDelay: card.delay }}
-                className="animate-nf-float group flex items-center gap-3.5 rounded-2xl border border-white/75 bg-white/85 p-3.5 shadow-[0_14px_30px_-10px_rgba(15,77,34,0.22)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1E7B34]/45 hover:bg-white hover:shadow-[0_20px_38px_-10px_rgba(15,77,34,0.3)]"
+                className="animate-nf-float group block overflow-hidden rounded-2xl shadow-[0_14px_30px_-10px_rgba(15,77,34,0.22)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_38px_-10px_rgba(15,77,34,0.3)]"
               >
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#E8F4EA]">
-                  <Image
-                    src={card.image}
-                    alt={card.title.en}
-                    fill
-                    sizes="64px"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="truncate font-heading text-sm font-bold text-[#14532D] sm:text-[15px]">
-                    {t(card.title)}
-                  </h3>
-                  <p className="mt-0.5 line-clamp-1 text-xs text-[#4b5e51]">
-                    {t(card.sub)}
-                  </p>
-                  <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-[#1E7B34]">
-                    {t({ en: "Explore", hi: "देखें" })}
-                    <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </div>
+                <Image
+                  src={card.image}
+                  alt={t(card.title)}
+                  width={card.width}
+                  height={card.height}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 23vw"
+                  className="block h-auto w-full scale-[1.03] object-cover transition-transform duration-300 group-hover:scale-[1.05]"
+                />
               </Link>
             ))}
           </div>

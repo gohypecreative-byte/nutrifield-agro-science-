@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, Info } from "lucide-react";
+import { ArrowRight, CheckCircle2, Info } from "lucide-react";
 import { PRODUCTS, ProductCategory } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -39,6 +39,50 @@ export default function CropNutritionPage() {
           })}
         </p>
       </div>
+
+      {/* Quick Product Cards Overview */}
+      <section className="mt-8">
+        <h2 className="section-heading font-['Poppins'] text-[28px] md:text-[36px] lg:text-[48px] font-bold text-[#0F4D22] leading-[1.2] tracking-[-0.5px] text-left">
+          {t({ en: "Precision Crop Nutrition & PGRs", hi: "सटीक फसल पोषण एवं PGR उत्पाद" })}
+        </h2>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {PRODUCTS.slice(0, 4).map((product) => (
+            <div
+              key={product.id}
+              className="nf-card group flex flex-col justify-between overflow-hidden bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-lg"
+            >
+              <div>
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF5EA]">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="px-4 pt-4 pb-2 xl:px-5 xl:pt-5">
+                  <h3 className="text-base font-bold text-[#14532D] sm:truncate sm:text-[14px] xl:text-base">
+                    {product.name}{" "}
+                    <span className="text-xs font-semibold text-[#4b5e51] xl:text-sm">
+                      ({product.packSize})
+                    </span>
+                  </h3>
+                </div>
+              </div>
+              <div className="px-5 pb-5 pt-2">
+                <a
+                  href={`#${product.id}`}
+                  className="tap-target flex w-full items-center justify-center gap-1.5 rounded-full bg-[#EEF5EA] px-4 py-2.5 text-sm font-bold text-[#14532D] transition hover:bg-[#14532D] hover:text-white"
+                >
+                  {t({ en: "Composition & Dose", hi: "संरचना और मात्रा देखें" })}
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Category Filter Chips */}
       <div className="mt-8 flex flex-wrap gap-2">

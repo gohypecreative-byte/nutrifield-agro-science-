@@ -15,8 +15,8 @@ export function Navbar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const isHome = pathname === "/";
-  const transparent = isHome && !scrolled && !mobileOpen;
+  const hasHeroOverlay = pathname === "/" || pathname === "/about";
+  const transparent = hasHeroOverlay && !scrolled && !mobileOpen;
 
   useEffect(() => {
     const onScroll = () => {
@@ -34,7 +34,7 @@ export function Navbar() {
   return (
     <header
       className={`${
-        isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
+        hasHeroOverlay ? "fixed top-0 left-0 right-0" : "sticky top-0"
       } z-40 px-2.5 pt-2.5 sm:px-4 lg:px-5`}
     >
       <div
