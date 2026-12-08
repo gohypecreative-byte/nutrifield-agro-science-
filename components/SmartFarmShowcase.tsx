@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Calendar,
@@ -78,8 +79,105 @@ export function SmartFarmShowcase() {
   }, [selectedCity]);
 
   return (
-    <section className="w-full bg-[#EEF5EA]/70 px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-14">
-      <div className="relative grid w-full items-center gap-7 overflow-hidden rounded-3xl border border-[#DCE6D3] bg-gradient-to-br from-[#FBF9F2] via-[#F7F6EE] to-[#EFF4E8] p-5 shadow-[0_14px_40px_-14px_rgba(20,83,45,0.12)] sm:gap-9 sm:p-8 lg:grid-cols-12 lg:p-10">
+    <section className="w-full bg-[#EEF5EA]/70">
+      {/* Desktop: Exact Uploaded Banner with Clickable Button Overlays */}
+      <div className="relative hidden w-full overflow-hidden lg:block">
+        <Image
+          src="/images/blueprint/smart-farm-banner.png"
+          alt="Your Farm, Soil & Weather in One Place"
+          width={2170}
+          height={725}
+          quality={95}
+          sizes="100vw"
+          className="block h-auto w-full object-cover"
+        />
+
+        {/* Interactive Shimla | Sonipat Pill Switcher */}
+        <div
+          style={{ left: "36.2%", top: "47.0%", width: "9.8%", height: "6.9%" }}
+          className="absolute z-20 flex items-center rounded-full border border-[#E4D8BC] bg-[#FBF3DE] p-0.5 shadow-xs"
+        >
+          {(["Shimla", "Sonipat"] as const).map((city) => (
+            <button
+              key={city}
+              type="button"
+              onClick={() => setSelectedCity(city)}
+              className={`flex h-full flex-1 cursor-pointer items-center justify-center rounded-full text-[clamp(10px,0.8vw,13px)] font-semibold transition ${
+                selectedCity === city
+                  ? "bg-[#225128] text-white shadow-xs"
+                  : "text-[#3D4B3A]"
+              }`}
+            >
+              {city}
+            </button>
+          ))}
+        </div>
+
+        {/* Live Weather Stats Overlay (updates when Shimla/Sonipat is clicked) */}
+        <div
+          style={{ left: "4.5%", top: "54.2%", width: "34.5%", height: "7.8%" }}
+          className="absolute z-10 flex items-center bg-[#F6F9F0] pr-2"
+        >
+          {loading ? (
+            <div className="h-4 w-40 animate-pulse rounded bg-[#DCE7D5]" />
+          ) : weather ? (
+            <div className="flex flex-wrap items-center gap-x-3 text-[clamp(11px,0.85vw,13px)]">
+              <span className="border-r border-[#DCE4CE] pr-3 font-heading text-[clamp(16px,1.5vw,24px)] font-bold leading-none text-[#14532D]">
+                {Math.round(weather.temperature)}°C
+              </span>
+              <span className="font-bold text-[#1E5E2F]">{weather.condition}</span>
+              <span className="inline-flex items-center gap-1 font-medium text-[#3C4B3E]">
+                <Wind className="h-3.5 w-3.5 text-[#2F7BE8]" />
+                {weather.windSpeed} km/h
+              </span>
+              {weather.humidity !== undefined && (
+                <span className="inline-flex items-center gap-1 font-medium text-[#3C4B3E]">
+                  <Droplets className="h-3.5 w-3.5 text-[#2F7BE8]" />
+                  {weather.humidity}% RH
+                </span>
+              )}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Clickable Overlay: Explore Digital Platform -> /digital-platform */}
+        <Link
+          href="/digital-platform"
+          aria-label="Explore Digital Platform"
+          style={{ left: "3.8%", top: "71.8%", width: "16.5%", height: "10%" }}
+          className="absolute z-10 rounded-full"
+        />
+
+        {/* Clickable Overlay: 7-Day Farm Weather -> /weather */}
+        <Link
+          href="/weather"
+          aria-label="7-Day Farm Weather"
+          style={{ left: "21.1%", top: "71.8%", width: "13.8%", height: "10%" }}
+          className="absolute z-10 rounded-full"
+        />
+
+        {/* Right Side: Orchard Video inside the exact banner media frame */}
+        <div
+          style={{ left: "48.8%", top: "8.4%", width: "47.4%", height: "74.0%" }}
+          className="absolute z-10 overflow-hidden rounded-2xl bg-[#0E2A1D] shadow-md"
+        >
+          <video
+            ref={videoRef}
+            src="/videos/orchard-clip-3.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/images/orchard/red-apples-cluster.jpg"
+            className="h-full w-full object-cover contrast-[1.04] saturate-[1.04]"
+          />
+        </div>
+      </div>
+
+      {/* Mobile & Tablet: Crisp Responsive Layout */}
+      <div className="px-4 py-10 sm:px-8 sm:py-12 lg:hidden">
+        <div className="relative grid w-full items-center gap-7 overflow-hidden rounded-3xl border border-[#DCE6D3] bg-gradient-to-br from-[#FBF9F2] via-[#F7F6EE] to-[#EFF4E8] p-5 shadow-[0_14px_40px_-14px_rgba(20,83,45,0.12)] sm:gap-9 sm:p-8">
         {/* Top-Left Botanical Leaves Accent */}
         <svg
           aria-hidden="true"
@@ -353,6 +451,7 @@ export function SmartFarmShowcase() {
               className="aspect-video w-full object-cover contrast-[1.05] saturate-[1.05]"
             />
           </div>
+        </div>
         </div>
       </div>
     </section>

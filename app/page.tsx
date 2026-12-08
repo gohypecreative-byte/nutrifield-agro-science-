@@ -6,10 +6,42 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { ScrollHero } from "@/components/ScrollHero";
 import { StatsStrip } from "@/components/StatsStrip";
-import { SolutionsSection } from "@/components/SolutionsSection";
+import { AboutPreviewSection } from "@/components/AboutPreviewSection";
+import { TechnologiesSection } from "@/components/TechnologiesSection";
 import { SmartFarmShowcase } from "@/components/SmartFarmShowcase";
 import { useLanguage } from "@/context/LanguageContext";
 import { PRODUCTS } from "@/data/products";
+
+const CTA_FLOATING_CARDS = [
+  {
+    href: "/soil-lab",
+    image: "/images/orchard/soil-sprout.jpg",
+    title: { en: "Test your soil", hi: "मिट्टी की जांच करें" },
+    sub: { en: "SOC, NPK & leaf lab analysis", hi: "कार्बन, NPK और पत्ती लैब जांच" },
+    delay: "0s",
+  },
+  {
+    href: "/ai-agriculture",
+    image: "/images/orchard/ai-drone-weather.jpg",
+    title: { en: "Ask AI about any crop", hi: "फसल के बारे में AI से पूछें" },
+    sub: { en: "Guided crop & weather check", hi: "निर्देशित फसल एवं मौसम जांच" },
+    delay: "0.6s",
+  },
+  {
+    href: "/hdp-nursery",
+    image: "/images/orchard/nursery-blossom-pots.jpg",
+    title: { en: "Nursery and plants", hi: "नर्सरी और पौधे" },
+    sub: { en: "Virus-free HDP clonal rootstocks", hi: "वायरस-मुक्त HDP क्लोनल पौधे" },
+    delay: "1.2s",
+  },
+  {
+    href: "/farmers-centre",
+    image: "/images/orchard/indian-farmer-orchard.jpg",
+    title: { en: "Farmer stories", hi: "किसान कहानियां" },
+    sub: { en: "Field guides, calendar & results", hi: "फील्ड गाइड, कैलेंडर एवं परिणाम" },
+    delay: "1.8s",
+  },
+];
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -61,8 +93,11 @@ export default function HomePage() {
       {/* 1b. Stats Strip (2.3) */}
       <StatsStrip />
 
-      {/* 2. Key Solutions Bento Section */}
-      <SolutionsSection />
+      {/* 2.4 About Preview */}
+      <AboutPreviewSection />
+
+      {/* 2.5 Technologies (#tech) */}
+      <TechnologiesSection />
 
       {/* 3. Soft Sage "Test • Match • Nourish" & Services Showcase */}
       <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#F9FAF3] via-[#F2F6EC] to-[#E6EFE0] px-4 pt-10 pb-14 sm:px-8 sm:pt-12 sm:pb-16 lg:px-12 xl:px-14">
@@ -235,9 +270,9 @@ export default function HomePage() {
       {/* 5. Unified Smart Farm, Live Weather & Orchard Video Showcase */}
       <SmartFarmShowcase />
 
-      {/* 6. Full-Width Harvest Planning CTA Banner */}
+      {/* 6. Full-Width Harvest Planning CTA Banner with 4 Floating Solution Cards */}
       <section className="w-full px-4 py-12 pb-20 sm:px-8 sm:py-14 md:pb-16 lg:px-12 xl:px-14">
-        <div className="relative flex min-h-[300px] flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-[#DCE7D5] bg-[#F7F9F1] p-7 shadow-[0_14px_40px_-14px_rgba(20,83,45,0.14)] sm:min-h-[340px] sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+        <div className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-[#DCE7D5] bg-[#F7F9F1] p-6 shadow-[0_14px_40px_-14px_rgba(20,83,45,0.14)] sm:p-10 lg:p-12">
           {/* Background Sprout & Sunlit Soil Photo */}
           <Image
             src="/images/orchard/soil-sprout.jpg"
@@ -251,11 +286,7 @@ export default function HomePage() {
           {/* Smooth Cream Fade from Top-Left for Text Readability */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#F9FAF4] via-[#F6F8F0]/90 to-[#F6F8F0]/35 sm:bg-gradient-to-br sm:from-[#F9FAF4] sm:via-[#F6F8F0]/88 sm:to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 hidden bg-gradient-to-r from-[#F9FAF4]/95 via-[#F7F9F1]/75 to-transparent lg:block lg:w-[68%]"
+            className="absolute inset-0 bg-gradient-to-b from-[#F9FAF4] via-[#F6F8F0]/90 to-[#F6F8F0]/55 sm:bg-gradient-to-br sm:from-[#F9FAF4] sm:via-[#F6F8F0]/88 sm:to-[#F6F8F0]/45"
           />
 
           {/* Subtle Bottom-Left Sage Wave */}
@@ -275,37 +306,72 @@ export default function HomePage() {
             />
           </svg>
 
-          {/* Left Content */}
-          <div className="relative z-10 max-w-xl space-y-3 pb-10 lg:pb-14">
-            <h2 className="text-3xl font-bold leading-tight text-[#14532D] sm:text-4xl lg:text-[40px]">
-              {t({
-                en: "Ready to plan your next harvest with science?",
-                hi: "क्या आप विज्ञान के साथ अपनी अगली फसल की योजना बनाने के लिए तैयार हैं?",
-              })}
-            </h2>
-            <p className="text-sm leading-relaxed text-[#4b5e51] sm:text-base">
-              {t({
-                en: "Book a Lab-to-Soil test, request virus-free HDP saplings, or speak directly with our agronomy team.",
-                hi: "मृदा जांच बुक करें, वायरस-मुक्त HDP पौधे मांगें, या हमारे कृषि विशेषज्ञों से बात करें।",
-              })}
-            </p>
+          {/* Top Row: Heading & CTA Buttons */}
+          <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-xl space-y-3">
+              <h2 className="text-3xl font-bold leading-tight text-[#14532D] sm:text-4xl lg:text-[40px]">
+                {t({
+                  en: "Ready to plan your next harvest with science?",
+                  hi: "क्या आप विज्ञान के साथ अपनी अगली फसल की योजना बनाने के लिए तैयार हैं?",
+                })}
+              </h2>
+              <p className="text-sm leading-relaxed text-[#4b5e51] sm:text-base">
+                {t({
+                  en: "Book a Lab-to-Soil test, request virus-free HDP saplings, or speak directly with our agronomy team.",
+                  hi: "मृदा जांच बुक करें, वायरस-मुक्त HDP पौधे मांगें, या हमारे कृषि विशेषज्ञों से बात करें।",
+                })}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+              <Link
+                href="/soil-lab"
+                className="group tap-target inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#FAD02C] to-[#F2B705] px-7 py-3.5 text-sm font-bold text-[#132217] shadow-[0_6px_18px_-4px_rgba(242,183,5,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-4px_rgba(242,183,5,0.62)] sm:flex-initial"
+              >
+                {t({ en: "Book Soil Test", hi: "मृदा जांच बुक करें" })}
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/contact"
+                className="tap-target inline-flex flex-1 items-center justify-center rounded-full border border-[#14532D] bg-white/95 px-7 py-3.5 text-sm font-bold text-[#14532D] shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#14532D] hover:text-white sm:flex-initial"
+              >
+                {t({ en: "Contact Us", hi: "संपर्क करें" })}
+              </Link>
+            </div>
           </div>
 
-          {/* Right CTA Buttons */}
-          <div className="relative z-10 flex flex-wrap items-center gap-3.5 shrink-0 pb-4 lg:pb-10">
-            <Link
-              href="/soil-lab"
-              className="group tap-target inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#FAD02C] to-[#F2B705] px-7 py-3.5 text-sm font-bold text-[#132217] shadow-[0_6px_18px_-4px_rgba(242,183,5,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-4px_rgba(242,183,5,0.62)] sm:flex-initial"
-            >
-              {t({ en: "Book Soil Test", hi: "मृदा जांच बुक करें" })}
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-            <Link
-              href="/contact"
-              className="tap-target inline-flex flex-1 items-center justify-center rounded-full border border-[#14532D] bg-white/95 px-7 py-3.5 text-sm font-bold text-[#14532D] shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#14532D] hover:text-white sm:flex-initial"
-            >
-              {t({ en: "Contact Us", hi: "संपर्क करें" })}
-            </Link>
+          {/* Bottom Row: 4 Animated Floating Quick-Solution Cards */}
+          <div className="relative z-10 grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+            {CTA_FLOATING_CARDS.map((card) => (
+              <Link
+                key={card.href}
+                href={card.href}
+                style={{ animationDelay: card.delay }}
+                className="animate-nf-float group flex items-center gap-3.5 rounded-2xl border border-white/75 bg-white/85 p-3.5 shadow-[0_14px_30px_-10px_rgba(15,77,34,0.22)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1E7B34]/45 hover:bg-white hover:shadow-[0_20px_38px_-10px_rgba(15,77,34,0.3)]"
+              >
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#E8F4EA]">
+                  <Image
+                    src={card.image}
+                    alt={card.title.en}
+                    fill
+                    sizes="64px"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate font-heading text-sm font-bold text-[#14532D] sm:text-[15px]">
+                    {t(card.title)}
+                  </h3>
+                  <p className="mt-0.5 line-clamp-1 text-xs text-[#4b5e51]">
+                    {t(card.sub)}
+                  </p>
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-[#1E7B34]">
+                    {t({ en: "Explore", hi: "देखें" })}
+                    <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

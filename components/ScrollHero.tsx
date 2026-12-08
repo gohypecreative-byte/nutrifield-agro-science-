@@ -94,8 +94,8 @@ export function ScrollHero() {
   const scrollProgress = Math.min(scrollY / 360, 1);
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col justify-end overflow-hidden bg-[#0B2616]">
-      {/* Layer 1: Seamless Two-Clip Hero Video Sequence */}
+    <section className="relative flex w-full flex-col justify-end overflow-hidden bg-[#0B2616] md:min-h-screen">
+      {/* Layer 1: Seamless Two-Clip Hero Video Sequence (Uncropped 16:9 on mobile, Full-bleed on desktop) */}
       <video
         ref={video1Ref}
         src="/videos/hero-clip-1.mp4"
@@ -105,7 +105,7 @@ export function ScrollHero() {
         preload="auto"
         onTimeUpdate={handleClip1TimeUpdate}
         onEnded={switchToClip2}
-        className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out ${
+        className={`absolute left-0 top-0 aspect-video w-full object-contain transition-opacity duration-500 ease-out md:inset-0 md:aspect-auto md:h-full md:object-cover md:object-center ${
           activeClip === 1 ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -117,7 +117,7 @@ export function ScrollHero() {
         playsInline
         preload="auto"
         onEnded={() => setContentRevealed(true)}
-        className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out ${
+        className={`absolute left-0 top-0 aspect-video w-full object-contain transition-opacity duration-500 ease-out md:inset-0 md:aspect-auto md:h-full md:object-cover md:object-center ${
           activeClip === 2 ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -139,10 +139,10 @@ export function ScrollHero() {
           })`,
           opacity: contentRevealed ? Math.max(0, 1 - scrollProgress * 1.15) : 0,
         }}
-        className="pointer-events-none absolute inset-x-0 top-[20%] z-10 flex select-none justify-center px-6 transition-[transform,opacity] duration-300 ease-out will-change-transform sm:top-[17%] lg:top-[15%]"
+        className="pointer-events-none absolute inset-x-0 top-14 z-10 flex select-none justify-center px-6 transition-[transform,opacity] duration-300 ease-out will-change-transform sm:top-16 md:top-[16%] lg:top-[15%]"
       >
         <div
-          className={`relative w-[78vw] max-w-[740px] transition-all duration-1000 ease-out ${
+          className={`relative w-[56vw] max-w-[740px] transition-all duration-1000 ease-out sm:w-[58vw] md:w-[78vw] ${
             contentRevealed ? "translate-x-0 opacity-95" : "-translate-x-12 opacity-0"
           }`}
         >
@@ -165,9 +165,14 @@ export function ScrollHero() {
         }`}
       />
 
-      {/* Skip Intro Button (while video is playing) */}
+      {/* Mobile spacer while video plays so section matches exact 16:9 video height */}
       {!contentRevealed && (
-        <div className="relative z-30 flex items-center justify-end px-4 pb-8 sm:px-8 sm:pb-10 lg:px-12 xl:px-14">
+        <div className="h-[56.25vw] w-full md:hidden" aria-hidden="true" />
+      )}
+
+      {/* Skip Intro Button (desktop while video is playing) */}
+      {!contentRevealed && (
+        <div className="relative z-30 hidden items-center justify-end px-8 pb-10 md:flex lg:px-12 xl:px-14">
           <button
             type="button"
             onClick={handleSkip}
@@ -182,28 +187,29 @@ export function ScrollHero() {
       {/* Layer 4: Foreground Details (Staggered smooth animation when video ends) */}
       <div
         aria-hidden={!contentRevealed}
-        className={`absolute inset-x-0 bottom-0 z-30 flex w-full flex-col justify-between gap-6 px-4 pb-10 pt-36 sm:gap-8 sm:px-8 sm:pb-12 sm:pt-44 lg:flex-row lg:items-end lg:px-12 lg:pb-14 xl:px-14 ${
-          contentRevealed ? "pointer-events-auto" : "pointer-events-none"
+        className={`relative z-30 flex w-full flex-col justify-between gap-6 px-4 transition-all duration-500 sm:gap-8 sm:px-8 md:absolute md:inset-x-0 md:bottom-0 md:pt-44 md:pb-12 lg:flex-row lg:items-end lg:px-12 lg:pb-14 xl:px-14 ${
+          contentRevealed
+            ? "pointer-events-auto max-h-[1400px] pt-[calc(56.25vw+1.5rem)] pb-10 opacity-100 md:max-h-none md:pt-44"
+            : "pointer-events-none max-h-0 overflow-hidden py-0 opacity-0 md:max-h-none md:py-0"
         }`}
       >
-        {/* Bottom Left: Tag, Heading, Subheading & CTA */}
+        {/* Bottom Left: Main Title, Subheading & CTA */}
         <div className="max-w-xl space-y-3.5 lg:max-w-2xl">
-          <span
+          <h1
             style={{ transitionDelay: contentRevealed ? "0ms" : "0ms" }}
-            className={`inline-flex items-center gap-2 rounded-full border border-[#567428] bg-[#364A18]/95 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#E2F0B2] shadow-sm transition-all duration-700 ease-out sm:text-xs ${
+            className={`font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-white transition-all duration-700 ease-out sm:text-4xl lg:text-[44px] xl:text-[50px] ${
               contentRevealed ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
             }`}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B4E157]" aria-hidden="true" />
             {t({
-              en: "Space-to-soil smart agriculture",
+              en: "Space-to-Soil Smart Agriculture",
               hi: "स्पेस-टू-सॉइल स्मार्ट कृषि",
             })}
-          </span>
+          </h1>
 
-          <h1
-            style={{ transitionDelay: contentRevealed ? "120ms" : "0ms" }}
-            className={`font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-white transition-all duration-700 ease-out sm:text-4xl lg:text-[42px] xl:text-[48px] ${
+          <p
+            style={{ transitionDelay: contentRevealed ? "140ms" : "0ms" }}
+            className={`max-w-xl text-base font-medium leading-relaxed text-[#EEF5EA]/90 transition-all duration-700 ease-out sm:text-lg lg:text-xl ${
               contentRevealed ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"
             }`}
           >
@@ -211,22 +217,10 @@ export function ScrollHero() {
               en: "Connected intelligence, from orbit to the nanoscale",
               hi: "ऑर्बिट से नैनोस्केल तक जुड़ी स्मार्ट कृषि तकनीक",
             })}
-          </h1>
-
-          <p
-            style={{ transitionDelay: contentRevealed ? "240ms" : "0ms" }}
-            className={`max-w-xl text-sm leading-relaxed text-[#EEF5EA]/90 transition-all duration-700 ease-out sm:text-base ${
-              contentRevealed ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"
-            }`}
-          >
-            {t({
-              en: "We combine satellite GIS, IoT field sensors, AI and agricultural nanotechnology to grow more food with less water, fewer chemicals and a lighter footprint.",
-              hi: "हम सैटेलाइट GIS, IoT सेंसर, AI और कृषि नैनोटेक्नोलॉजी को जोड़कर कम पानी और कम रसायन में अधिक उपज दिलाते हैं।",
-            })}
           </p>
 
           <div
-            style={{ transitionDelay: contentRevealed ? "360ms" : "0ms" }}
+            style={{ transitionDelay: contentRevealed ? "260ms" : "0ms" }}
             className={`flex flex-wrap items-center gap-3 pt-1 transition-all duration-700 ease-out ${
               contentRevealed ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"
             }`}
