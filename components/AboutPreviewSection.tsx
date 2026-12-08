@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Droplets, Leaf, ShieldCheck, Sprout } from "lucide-react";
+import { ArrowRight, Droplets, ShieldCheck, Sprout } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const HIGHLIGHTS = [
@@ -132,40 +132,12 @@ export function AboutPreviewSection() {
         <div className="lg:col-span-6">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#DCE7D5] bg-[#E8F4EA] shadow-[0_22px_50px_-15px_rgba(15,77,34,0.22)]">
             <Image
-              src="/images/blueprint/about-aerial-orchard.jpg"
+              src="/images/blueprint/about-aerial-farmland.png"
               alt="Aerial view of precision-managed orchard rows"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
             />
-
-            {/* Subtle GIS Plot Polygon & Pin Overlay */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 400 300"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-            >
-              <polygon
-                points="146,184 294,132 332,202 178,248"
-                fill="rgba(163, 214, 92, 0.24)"
-                stroke="rgba(255, 255, 255, 0.92)"
-                strokeWidth="1.8"
-              />
-              <circle cx="146" cy="184" r="3.5" fill="#FFFFFF" />
-              <circle cx="294" cy="132" r="3.5" fill="#FFFFFF" />
-              <circle cx="332" cy="202" r="3.5" fill="#FFFFFF" />
-              <circle cx="178" cy="248" r="3.5" fill="#FFFFFF" />
-            </svg>
-
-            {/* Center Plot Pin Badge */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[59%] top-[56%] -translate-x-1/2 -translate-y-1/2"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1E7B34] bg-white text-[#1E7B34] shadow-lg">
-                <Leaf className="h-5 w-5" />
-              </div>
-            </div>
           </div>
         </div>
       </div>
