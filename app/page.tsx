@@ -89,7 +89,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="flex flex-col gap-8 bg-[#FBFCF8] pb-12 sm:gap-10 sm:pb-14 lg:gap-12 lg:pb-16">
+    <div className="flex flex-col gap-8 bg-[#FBFCF8] pb-12 sm:gap-10 sm:pb-14 lg:gap-20 lg:pb-20">
       {/* 1. Scroll-Scrubbed Hero + Stats Strip */}
       <div>
         <ScrollHero />

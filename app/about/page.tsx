@@ -81,7 +81,7 @@ export default function AboutPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="w-full bg-[#FBFCF8]">
+    <div className="flex w-full flex-col gap-8 bg-[#FBFCF8] pb-12 sm:gap-10 sm:pb-14 lg:gap-20 lg:pb-20">
       {/* Desktop & Laptop/Tablet Hero Banner */}
       <section className="relative hidden w-full overflow-hidden bg-[#0F4D22] md:block">
         <Image
@@ -271,15 +271,16 @@ export default function AboutPage() {
       </section>
 
       {/* 3.2 Mission, Vision and Values — Full-Width End-to-End Real Cards */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#F5FAF3] via-[#F8FCF6] to-[#E9F4E5] px-4 py-14 sm:px-8 sm:py-18 lg:px-12 lg:py-20 xl:px-14">
-        {/* Top-Left Subtle Botanical Leaves */}
+      <section className="relative w-full overflow-x-clip bg-gradient-to-b from-[#F5FAF3] via-[#F8FCF6] to-[#E9F4E5] px-4 py-14 sm:px-8 sm:py-18 lg:px-12 lg:py-20 xl:px-14">
+        {/* Top-Left Animated Botanical Leaves Branch */}
         <Image
-          src="/images/blueprint/about-leaves-branch.png"
+          src="/images/blueprint/animated-apple-leaf-branch-grid.gif"
           alt=""
-          width={220}
-          height={110}
+          width={420}
+          height={300}
+          unoptimized
           aria-hidden="true"
-          className="pointer-events-none absolute -left-8 -top-4 z-0 h-24 w-auto -scale-x-100 object-contain opacity-80 sm:h-32"
+          className="pointer-events-none absolute left-0 -top-6 z-20 h-24 w-auto object-contain opacity-95 drop-shadow-[0_10px_18px_rgba(15,77,34,0.18)] sm:-top-8 sm:h-32 lg:-top-10 lg:h-36"
         />
 
         {/* Bottom Rolling Green Farmland Hills */}
