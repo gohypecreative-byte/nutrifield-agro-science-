@@ -12,11 +12,11 @@ export const COMPANY = {
   phonePrimary: "+91 7274000202",
   phoneCare: "+91 72100 12345",
   whatsappNumber: "917274000202",
-  emailPrimary: "nutrifieldagroscience@gmail.com",
+  emailPrimary: "hello@nutrifield.co",
   emailHello: "hello@nutrifield.co",
   registeredOffice: {
-    en: "C/O Krishan Chand, Village Pandranu, Post Office Pandranu, Tehsil Jubbal, District Shimla, Himachal Pradesh - 171206, India",
-    hi: "C/O कृष्ण चंद, ग्राम पंडराणु, डाकघर पंडराणु, तहसील जुब्बल, जिला शिमला, हिमाचल प्रदेश - 171206, भारत",
+    en: "Jhouta Building Pandranu Tehsil Jubbal District Shimla Himachal Pradesh 171206",
+    hi: "झोटा बिल्डिंग, पंडराणु, तहसील जुब्बल, जिला शिमला, हिमाचल प्रदेश 171206",
   },
   regionalHub: {
     en: "North India Agri-Advisory & Distribution Hub: Sonipat, Haryana & Shimla, Himachal Pradesh",

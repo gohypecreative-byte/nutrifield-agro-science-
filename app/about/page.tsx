@@ -253,19 +253,6 @@ export default function AboutPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F4D22]/45 via-transparent to-transparent" />
             </div>
-
-            {/* Floating Official Card Preview */}
-            <div className="mt-4 overflow-hidden rounded-2xl border border-[#DCE7D5] bg-white p-2.5 shadow-lg sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0 sm:w-72">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl">
-                <Image
-                  src="/images/brand/nutrifield-card.jpg"
-                  alt="Nutrifield Agro Science Private Limited Official Card"
-                  fill
-                  sizes="288px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
