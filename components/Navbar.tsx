@@ -76,7 +76,11 @@ export function Navbar() {
           })}
 
           {/* More Dropdown */}
-          <div className="relative">
+          <div
+            className="relative"
+            onMouseEnter={() => setMoreOpen(true)}
+            onMouseLeave={() => setMoreOpen(false)}
+          >
             <button
               type="button"
               onClick={() => setMoreOpen((v) => !v)}
@@ -89,25 +93,27 @@ export function Navbar() {
               }`}
             >
               {t({ en: "Explore", hi: "अधिक सेवाएं" })}
-              <ChevronDown className="h-4 w-4" />
+              <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`} />
             </button>
 
             {moreOpen && (
-              <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-[#DCE7D5] bg-white p-2 shadow-xl">
-                {morePages.map((page) => (
-                  <Link
-                    key={page.href}
-                    href={page.href}
-                    onClick={() => setMoreOpen(false)}
-                    className={`block rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
-                      pathname === page.href
-                        ? "bg-[#EEF5EA] font-semibold text-[#14532D]"
-                        : "text-[#132217] hover:bg-[#EEF5EA]/60"
-                    }`}
-                  >
-                    {t(page.label)}
-                  </Link>
-                ))}
+              <div className="absolute right-0 top-full w-72 pt-2">
+                <div className="rounded-2xl border border-[#DCE7D5] bg-white p-2 shadow-xl">
+                  {morePages.map((page) => (
+                    <Link
+                      key={page.href}
+                      href={page.href}
+                      onClick={() => setMoreOpen(false)}
+                      className={`block rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
+                        pathname === page.href
+                          ? "bg-[#EEF5EA] font-semibold text-[#14532D]"
+                          : "text-[#132217] hover:bg-[#EEF5EA]/60"
+                      }`}
+                    >
+                      {t(page.label)}
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, FlaskConical, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { PrivacyPadlock } from "@/components/PrivacyPadlock";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -67,11 +67,7 @@ export default function SoilLabPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5EA] px-3.5 py-1 text-xs font-bold text-[#1E7A43]">
-          <FlaskConical className="h-4 w-4" />
-          {t({ en: "Soil & Leaf Testing Laboratory", hi: "मृदा एवं पत्ती जांच प्रयोगशाला" })}
-        </span>
-        <h1 className="mt-3 font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
           {t({ en: "Stop Guessing. Measure Your Soil’s True Health.", hi: "अंदाज़ा छोड़ें। अपनी मिट्टी की असली सेहत जांचें।" })}
         </h1>
       </div>

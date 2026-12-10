@@ -162,7 +162,7 @@ export const PRODUCTS: NutrifieldProduct[] = [
     },
     category: "Micronutrients",
     packSize: "500 g / 1 kg",
-    image: "/images/orchard/apples-sunlit.jpg",
+    image: "/images/products/chelated-micro-max-card.jpg",
     crops: ["Apple", "Citrus", "Tomato", "Potato", "Wheat"],
     stages: ["Vegetative Flush", "Pre-Flowering", "Fruit Sizing"],
     dosage: {
@@ -192,7 +192,7 @@ export const PRODUCTS: NutrifieldProduct[] = [
     },
     category: "Foliar Nutrition",
     packSize: "1 kg / 1 Litre",
-    image: "/images/orchard/apple-blossom.jpg",
+    image: "/images/products/bio-foliar-balance-card.jpg",
     crops: ["Apple", "Pear", "Vegetables", "Spices"],
     stages: ["Flowering", "Fruit Setting", "Grain / Fruit Filling"],
     dosage: {

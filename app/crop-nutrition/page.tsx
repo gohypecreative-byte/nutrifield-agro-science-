@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Info } from "lucide-react";
+import { CheckCircle2, Info } from "lucide-react";
 import { PRODUCTS, ProductCategory } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -26,10 +26,7 @@ export default function CropNutritionPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="inline-block rounded-full bg-[#EEF5EA] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1E7A43]">
-          {t({ en: "Test • Match • Nourish", hi: "जांच • मिलान • पोषण" })}
-        </span>
-        <h1 className="mt-3 font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
           {t({ en: "Crop Nutrition & PGRs", hi: "फसल पोषण एवं PGR उत्पाद" })}
         </h1>
         <p className="mt-3 text-base text-[#4b5e51]">
@@ -47,39 +44,29 @@ export default function CropNutritionPage() {
         </h2>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PRODUCTS.slice(0, 4).map((product) => (
-            <div
+            <a
               key={product.id}
-              className="nf-card group flex flex-col justify-between overflow-hidden bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-lg"
+              href={`#${product.id}`}
+              className="nf-card group flex flex-col overflow-hidden bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-lg"
             >
-              <div>
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF5EA]">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="px-4 pt-4 pb-2 xl:px-5 xl:pt-5">
-                  <h3 className="text-base font-bold text-[#14532D] sm:truncate sm:text-[14px] xl:text-base">
-                    {product.name}{" "}
-                    <span className="text-xs font-semibold text-[#4b5e51] xl:text-sm">
-                      ({product.packSize})
-                    </span>
-                  </h3>
-                </div>
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF5EA]">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
               </div>
-              <div className="px-5 pb-5 pt-2">
-                <a
-                  href={`#${product.id}`}
-                  className="tap-target flex w-full items-center justify-center gap-1.5 rounded-full bg-[#EEF5EA] px-4 py-2.5 text-sm font-bold text-[#14532D] transition hover:bg-[#14532D] hover:text-white"
-                >
-                  {t({ en: "Composition & Dose", hi: "संरचना और मात्रा देखें" })}
-                  <ArrowRight className="h-4 w-4" />
-                </a>
+              <div className="px-4 py-4 xl:px-5">
+                <h3 className="text-base font-bold text-[#14532D] sm:truncate sm:text-[14px] xl:text-base">
+                  {product.name}{" "}
+                  <span className="text-xs font-semibold text-[#4b5e51] xl:text-sm">
+                    ({product.packSize})
+                  </span>
+                </h3>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>
