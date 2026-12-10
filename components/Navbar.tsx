@@ -38,7 +38,7 @@ export function Navbar() {
       } z-40 px-2.5 pt-2.5 sm:px-4 lg:px-5`}
     >
       <div
-        className={`mx-auto flex w-full max-w-[1680px] items-center justify-between gap-2 rounded-full px-3.5 py-2.5 transition-all duration-300 sm:gap-3 sm:px-6 lg:px-7 xl:px-8 ${
+        className={`mx-auto flex w-full max-w-[1680px] items-center justify-between gap-2 rounded-full px-3 py-2 transition-all duration-300 sm:gap-2.5 sm:px-5 lg:px-4 xl:px-7 ${
           transparent
             ? "border border-transparent bg-transparent shadow-none"
             : "border border-transparent bg-transparent shadow-none lg:border-[#DCE7D5] lg:bg-[#FBFCF8]/95 lg:shadow-md lg:backdrop-blur-md"
@@ -53,14 +53,14 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 lg:flex xl:gap-3 2xl:gap-5" aria-label="Main Navigation">
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-2.5 2xl:gap-5" aria-label="Main Navigation">
           {NAV_PRIMARY.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors lg:px-3 xl:px-4 xl:text-[15px] 2xl:px-5 2xl:py-2.5 2xl:text-base ${
+                className={`whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium transition-colors lg:px-2 xl:px-3.5 xl:py-2 xl:text-[15px] 2xl:px-5 2xl:py-2.5 2xl:text-base ${
                   transparent
                     ? active
                       ? "bg-white/20 text-white font-semibold"
@@ -82,7 +82,7 @@ export function Navbar() {
               onClick={() => setMoreOpen((v) => !v)}
               onBlur={() => setTimeout(() => setMoreOpen(false), 180)}
               aria-expanded={moreOpen}
-              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors lg:px-3 xl:px-4 xl:text-[15px] 2xl:px-5 2xl:py-2.5 2xl:text-base ${
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium transition-colors lg:px-2 xl:px-3.5 xl:py-2 xl:text-[15px] 2xl:px-5 2xl:py-2.5 2xl:text-base ${
                 transparent
                   ? "text-white/90 hover:bg-white/15 hover:text-white"
                   : "text-[#132217] hover:bg-[#EEF5EA]/70 hover:text-[#14532D]"
@@ -114,12 +114,12 @@ export function Navbar() {
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
           <button
             type="button"
             onClick={toggleLang}
             aria-label="Switch language between English and Hindi"
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
+            className={`inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-xs font-semibold transition xl:min-h-[40px] xl:gap-1.5 xl:px-3.5 xl:text-sm ${
               transparent
                 ? "border-white/35 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
                 : "border-[#DCE7D5] bg-[#EEF5EA] text-[#14532D] hover:bg-[#dcebd3]"
@@ -136,7 +136,7 @@ export function Navbar() {
 
           <Link
             href="/digital-platform"
-            className={`hidden min-h-[40px] items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition sm:inline-flex ${
+            className={`hidden min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:inline-flex xl:min-h-[40px] xl:px-4 xl:text-sm ${
               transparent
                 ? "border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
                 : "border-[#14532D]/25 bg-white text-[#14532D] hover:bg-[#EEF5EA]"
