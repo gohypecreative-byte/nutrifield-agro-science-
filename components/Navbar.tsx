@@ -27,6 +27,18 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [mobileOpen]);
+
   const morePages = NAV_ALL_PAGES.filter(
     (item) => !NAV_PRIMARY.some((p) => p.href === item.href)
   );
@@ -170,7 +182,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="mt-2 rounded-2xl border border-[#DCE7D5] bg-[#FBFCF8] px-4 py-4 shadow-xl lg:hidden">
+        <div className="mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#DCE7D5] bg-[#FBFCF8] px-4 py-4 shadow-xl lg:hidden">
           <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {NAV_ALL_PAGES.map((page) => (
               <Link

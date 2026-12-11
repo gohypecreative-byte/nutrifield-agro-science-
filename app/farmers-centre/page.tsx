@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { BookOpen, Calendar, ExternalLink, Landmark } from "lucide-react";
+import { Calendar, ExternalLink, Landmark } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const CALENDAR = [
@@ -25,11 +25,7 @@ export default function FarmersCentrePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5EA] px-3.5 py-1 text-xs font-bold text-[#1E7A43]">
-          <BookOpen className="h-4 w-4" />
-          {t({ en: "Crop & Farmers Centre", hi: "फसल एवं किसान केंद्र" })}
-        </span>
-        <h1 className="mt-3 font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
           {t({ en: "Crop Guides, Calendar & Farmer Videos", hi: "फसल गाइड, कैलेंडर एवं किसान वीडियो" })}
         </h1>
       </div>

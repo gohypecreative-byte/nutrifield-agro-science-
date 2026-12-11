@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Lock, Smartphone, Sprout, UserCheck } from "lucide-react";
+import { CheckCircle2, Lock, Sprout, UserCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function DigitalPlatformPage() {
@@ -16,11 +16,7 @@ export default function DigitalPlatformPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5EA] px-3.5 py-1 text-xs font-bold text-[#1E7A43]">
-          <Smartphone className="h-4 w-4" />
-          {t({ en: "Digital Agriculture Platform", hi: "डिजिटल कृषि प्लेटफॉर्म" })}
-        </span>
-        <h1 className="mt-3 font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
           {t({
             en: "Farmer Services, Crop Records & Privacy-First Controls",
             hi: "किसान सेवाएं, फसल रिकॉर्ड और गोपनीयता नियंत्रण",

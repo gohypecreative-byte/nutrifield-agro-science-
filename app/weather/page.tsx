@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CloudSun, MapPin, Search, Wind, Droplets, AlertTriangle } from "lucide-react";
+import { MapPin, Search, Wind, Droplets, AlertTriangle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface DailyForecast {
@@ -52,11 +52,7 @@ export default function WeatherPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2F7BE8]/10 px-3.5 py-1 text-xs font-bold text-[#2F7BE8]">
-          <CloudSun className="h-4 w-4" />
-          {t({ en: "Weather & Forecast", hi: "मौसम एवं पूर्वानुमान" })}
-        </span>
-        <h1 className="mt-3 font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
           {t({ en: "Location-Based Agricultural Weather", hi: "खेत के लिए स्थान-आधारित मौसम जानकारी" })}
         </h1>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AlertTriangle, Camera, CheckCircle2, Search, ShieldCheck, UserCheck, Wifi } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,11 +13,41 @@ const EXAMPLE_CHIPS = [
 ];
 
 const AI_STEPS = [
-  { title: { en: "Capture", hi: "फोटो / प्रश्न" }, desc: { en: "Describe symptom or select crop stage.", hi: "लक्षण या फसल चरण चुनें।" } },
-  { title: { en: "Quality Check", hi: "गुणवत्ता जांच" }, desc: { en: "Verify clarity & crop context.", hi: "स्पष्टता और संदर्भ की जांच।" } },
-  { title: { en: "Analysis", hi: "विश्लेषण" }, desc: { en: "Match against nutrient & weather cues.", hi: "पोषक तत्व और मौसम से मिलान।" } },
-  { title: { en: "Risk Check", hi: "जोखिम जांच" }, desc: { en: "Flag high-risk symptoms safely.", hi: "उच्च जोखिम वाले लक्षणों की पहचान।" } },
-  { title: { en: "Expert Review", hi: "विशेषज्ञ समीक्षा" }, desc: { en: "Escalate to Nutrifield agronomist.", hi: "कृषि विशेषज्ञ से सीधा जुड़ाव।" } },
+  {
+    step: "01",
+    icon: Camera,
+    image: "/images/ai-flow/step-01-capture.jpg",
+    title: { en: "Capture", hi: "फोटो / प्रश्न" },
+    desc: { en: "Describe symptom or select crop stage.", hi: "लक्षण या फसल चरण चुनें।" },
+  },
+  {
+    step: "02",
+    icon: CheckCircle2,
+    image: "/images/ai-flow/step-02-quality-check.jpg",
+    title: { en: "Quality Check", hi: "गुणवत्ता जांच" },
+    desc: { en: "Verify clarity & crop context.", hi: "स्पष्टता और संदर्भ की जांच।" },
+  },
+  {
+    step: "03",
+    icon: Search,
+    image: "/images/ai-flow/step-03-analysis.jpg",
+    title: { en: "Analysis", hi: "विश्लेषण" },
+    desc: { en: "Match against nutrient & weather cues.", hi: "पोषक तत्व और मौसम से मिलान।" },
+  },
+  {
+    step: "04",
+    icon: AlertTriangle,
+    image: "/images/ai-flow/step-04-risk-check.jpg",
+    title: { en: "Risk Check", hi: "जोखिम जांच" },
+    desc: { en: "Flag high-risk symptoms safely.", hi: "उच्च जोखिम वाले लक्षणों की पहचान।" },
+  },
+  {
+    step: "05",
+    icon: UserCheck,
+    image: "/images/ai-flow/step-05-expert-review.jpg",
+    title: { en: "Expert Review", hi: "विशेषज्ञ समीक्षा" },
+    desc: { en: "Escalate to Nutrifield agronomist.", hi: "कृषि विशेषज्ञ से सीधा जुड़ाव।" },
+  },
 ];
 
 export default function AiAgriculturePage() {
@@ -159,20 +190,60 @@ export default function AiAgriculturePage() {
       </div>
 
       {/* AI Safety Workflow */}
-      <h2 className="mt-12 font-heading text-2xl font-bold text-[#14532D]">
-        {t({ en: "AI Verification Flow", hi: "AI जांच प्रक्रिया" })}
-      </h2>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {AI_STEPS.map((s) => (
-          <div key={s.title.en} className="nf-card p-5">
-            <h3 className="font-heading text-lg font-bold text-[#14532D]">{t(s.title)}</h3>
-            <p className="mt-1.5 text-xs text-[#4b5e51]">{t(s.desc)}</p>
+      <section className="mt-12">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="inline-block rounded-full bg-[#EEF5EA] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1E7A43]">
+              {t({ en: "5-Step Agronomy Guardrail", hi: "5-चरणीय कृषि सुरक्षा प्रक्रिया" })}
+            </span>
+            <h2 className="mt-2 font-heading text-2xl font-bold text-[#14532D] sm:text-3xl">
+              {t({ en: "AI Verification Flow", hi: "AI जांच प्रक्रिया" })}
+            </h2>
           </div>
-        ))}
-      </div>
+          <p className="max-w-md text-xs text-[#4b5e51] sm:text-right">
+            {t({
+              en: "Every orchard query passes through symptom checks, weather context, and agronomist escalation before action.",
+              hi: "हर बगीचे का प्रश्न कार्रवाई से पहले लक्षण जांच, मौसम संदर्भ और कृषि विशेषज्ञ समीक्षा से गुजरता है।",
+            })}
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {AI_STEPS.map((s) => {
+            const StepIcon = s.icon;
+            return (
+              <div
+                key={s.title.en}
+                className="nf-card group flex flex-col overflow-hidden bg-white transition duration-300 hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-md"
+              >
+                <div className="relative aspect-video w-full overflow-hidden bg-[#EEF5EA]">
+                  <Image
+                    src={s.image}
+                    alt={t(s.title)}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C2916]/65 via-transparent to-transparent" />
+                  <span className="absolute left-2.5 top-2.5 rounded-full bg-[#14532D]/90 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white backdrop-blur-sm">
+                    {s.step}
+                  </span>
+                  <div className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#1E7A43] shadow-sm">
+                    <StepIcon className="h-4 w-4" />
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col p-4">
+                  <h3 className="font-heading text-base font-bold text-[#14532D]">{t(s.title)}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4b5e51]">{t(s.desc)}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Three Promises */}
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
         {[
           { icon: ShieldCheck, text: { en: "No invented advice — grounded in agronomy", hi: "कोई अनुमानित सलाह नहीं — विज्ञान आधारित मार्गदर्शन" } },
           { icon: Camera, text: { en: "GPS metadata stripped from uploaded crop photos", hi: "अपलोड की गई फोटो से GPS डेटा हटाया जाता है" } },
@@ -180,9 +251,11 @@ export default function AiAgriculturePage() {
         ].map((p) => {
           const Icon = p.icon;
           return (
-            <div key={p.text.en} className="nf-card flex items-center gap-3 p-4">
-              <Icon className="h-6 w-6 shrink-0 text-[#1E7A43]" />
-              <p className="text-sm font-medium text-[#14532D]">{t(p.text)}</p>
+            <div key={p.text.en} className="nf-card flex items-center gap-3.5 bg-white p-4 transition hover:border-[#1E7A43]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5EA] text-[#1E7A43]">
+                <Icon className="h-5 w-5" />
+              </div>
+              <p className="text-sm font-semibold text-[#14532D]">{t(p.text)}</p>
             </div>
           );
         })}

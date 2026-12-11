@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Activity, Cpu, Layers, Radio, RefreshCw, Sprout } from "lucide-react";
+import { Activity, Layers, Radio, RefreshCw, Sprout } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function SmartFarmingPage() {
@@ -13,10 +13,6 @@ export default function SmartFarmingPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid items-center gap-10 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5EA] px-3.5 py-1 text-xs font-bold text-[#1E7A43]">
-            <Cpu className="h-4 w-4" />
-            {t({ en: "Smart Farming & IoT", hi: "स्मार्ट फार्मिंग एवं IoT" })}
-          </span>
           <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
             {t({
               en: "Plot-by-Plot Visibility from Soil to Harvest",

@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { FlaskConical, Microscope, Sprout } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const TRIALS = [
@@ -30,10 +29,6 @@ export default function ResearchPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid items-center gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5EA] px-3.5 py-1 text-xs font-bold text-[#1E7A43]">
-            <Microscope className="h-4 w-4" />
-            {t({ en: "Research & Innovation", hi: "अनुसंधान एवं नवाचार" })}
-          </span>
           <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
             {t({ en: "Batch Quality Testing & Field Trial Validation", hi: "बैच गुणवत्ता जांच एवं फील्ड ट्रायल परिणाम" })}
           </h1>
@@ -59,19 +54,41 @@ export default function ResearchPage() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {[
-          { icon: FlaskConical, title: { en: "Batch Purity & pH Checks", hi: "बैच शुद्धता और pH जांच" }, desc: { en: "Every liquid and granular lot is checked for solubility and nutrient stability.", hi: "हर बैच की घुलनशीलता और स्थिरता की जांच।" } },
-          { icon: Sprout, title: { en: "ELISA / PCR Virus Indexing", hi: "ELISA / PCR वायरस जांच" }, desc: { en: "Mother blocks and clonal rootstocks screened for latent pathogens.", hi: "मदर प्लांट्स और रूटस्टॉक की रोग-मुक्त जांच।" } },
-          { icon: Microscope, title: { en: "Soil Carbon & Microbial R&D", hi: "मृदा कार्बन एवं सूक्ष्मजीव शोध" }, desc: { en: "Measuring how organic-first blends rebuild living topsoil.", hi: "जैविक मिश्रण से मिट्टी की उर्वरता सुधार का अध्ययन।" } },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <div key={item.title.en} className="nf-card p-6">
-              <Icon className="h-7 w-7 text-[#1E7A43]" />
-              <h2 className="mt-3 font-heading text-xl font-bold text-[#14532D]">{t(item.title)}</h2>
+          {
+            image: "/images/research/batch-purity-ph.jpg",
+            title: { en: "Batch Purity & pH Checks", hi: "बैच शुद्धता और pH जांच" },
+            desc: { en: "Every liquid and granular lot is checked for solubility and nutrient stability.", hi: "हर बैच की घुलनशीलता और स्थिरता की जांच।" },
+          },
+          {
+            image: "/images/research/elisa-pcr-indexing.jpg",
+            title: { en: "ELISA / PCR Virus Indexing", hi: "ELISA / PCR वायरस जांच" },
+            desc: { en: "Mother blocks and clonal rootstocks screened for latent pathogens.", hi: "मदर प्लांट्स और रूटस्टॉक की रोग-मुक्त जांच।" },
+          },
+          {
+            image: "/images/research/soil-carbon-rd.jpg",
+            title: { en: "Soil Carbon & Microbial R&D", hi: "मृदा कार्बन एवं सूक्ष्मजीव शोध" },
+            desc: { en: "Measuring how organic-first blends rebuild living topsoil.", hi: "जैविक मिश्रण से मिट्टी की उर्वरता सुधार का अध्ययन।" },
+          },
+        ].map((item) => (
+          <div
+            key={item.title.en}
+            className="nf-card group flex flex-col overflow-hidden bg-white transition duration-300 hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-md"
+          >
+            <div className="relative aspect-video w-full overflow-hidden bg-[#EEF5EA]">
+              <Image
+                src={item.image}
+                alt={t(item.title)}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <h2 className="font-heading text-xl font-bold text-[#14532D]">{t(item.title)}</h2>
               <p className="mt-2 text-sm text-[#4b5e51]">{t(item.desc)}</p>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
       <div className="mt-12 nf-card overflow-hidden p-6">

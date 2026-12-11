@@ -40,9 +40,6 @@ export default function MachineryPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid items-center gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
-          <span className="inline-block rounded-full bg-[#EEF5EA] px-3.5 py-1 text-xs font-bold uppercase text-[#1E7A43]">
-            {t({ en: "Agri Machineries & Tools", hi: "कृषि मशीनरी एवं उपकरण" })}
-          </span>
           <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
             {t({ en: "Precision Equipment for Modern Orchards & Farms", hi: "आधुनिक बगीचों और खेतों के लिए सटीक उपकरण" })}
           </h1>
