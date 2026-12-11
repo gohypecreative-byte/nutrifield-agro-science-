@@ -243,7 +243,7 @@ export default function ContactPage() {
           <div className="nf-card overflow-hidden p-2">
             <iframe
               title="Nutrifield Agro Science Location Map"
-              src="https://www.google.com/maps?q=Jubbal,Shimla,Himachal+Pradesh+171206&output=embed"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(COMPANY.registeredOffice.en)}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-64 w-full rounded-xl border-0"

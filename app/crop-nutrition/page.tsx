@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, Info } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Info } from "lucide-react";
 import { PRODUCTS, ProductCategory } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -19,6 +19,32 @@ const CATEGORIES: ProductCategory[] = [
 export default function CropNutritionPage() {
   const { t } = useLanguage();
   const [selected, setSelected] = useState<ProductCategory>("All");
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener("resize", updateScrollButtons);
+    return () => window.removeEventListener("resize", updateScrollButtons);
+  }, [updateScrollButtons]);
+
+  const scrollProducts = (direction: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distance = Math.max(el.clientWidth * 0.8, 280);
+    el.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
+  };
 
   const filtered =
     selected === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.category === selected);
@@ -39,23 +65,49 @@ export default function CropNutritionPage() {
 
       {/* Quick Product Cards Overview */}
       <section className="mt-8">
-        <h2 className="section-heading font-['Poppins'] text-[28px] md:text-[36px] lg:text-[48px] font-bold text-[#0F4D22] leading-[1.2] tracking-[-0.5px] text-left">
-          {t({ en: "Precision Crop Nutrition & PGRs", hi: "सटीक फसल पोषण एवं PGR उत्पाद" })}
-        </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCTS.slice(0, 4).map((product) => (
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="section-heading font-['Poppins'] text-[28px] md:text-[36px] lg:text-[48px] font-bold text-[#0F4D22] leading-[1.2] tracking-[-0.5px] text-left">
+            {t({ en: "Precision Crop Nutrition & PGRs", hi: "सटीक फसल पोषण एवं PGR उत्पाद" })}
+          </h2>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollProducts("left")}
+              disabled={!canScrollLeft}
+              aria-label="Scroll products left"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7D5] bg-white text-[#14532D] shadow-sm transition hover:bg-[#EEF5EA] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollProducts("right")}
+              disabled={!canScrollRight}
+              aria-label="Scroll products right"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7D5] bg-white text-[#14532D] shadow-sm transition hover:bg-[#EEF5EA] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+        <div
+          ref={scrollRef}
+          onScroll={updateScrollButtons}
+          className="mt-6 flex gap-6 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory [scrollbar-width:thin] [scrollbar-color:#DCE7D5_transparent]"
+        >
+          {PRODUCTS.map((product) => (
             <a
               key={product.id}
               href={`#${product.id}`}
-              className="nf-card group flex flex-col overflow-hidden bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-lg"
+              className="nf-card group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-lg sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF5EA]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7FAF5]">
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  className="object-contain transition duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="px-4 py-4 xl:px-5">
@@ -122,32 +174,18 @@ export default function CropNutritionPage() {
                 </h2>
                 <p className="mt-1 text-sm font-medium text-[#1E7A43]">{t(product.subtitle)}</p>
 
-                <div className="mt-4 grid gap-4 md:grid-cols-2">
-                  <div className="rounded-xl bg-[#FBFCF8] p-4 border border-[#DCE7D5]">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#14532D]">
-                      {t({ en: "Key Benefits", hi: "मुख्य लाभ" })}
-                    </h3>
-                    <ul className="mt-2 space-y-1.5 text-sm text-[#132217]">
-                      {product.benefits.map((b) => (
-                        <li key={b.en} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1E7A43]" />
-                          <span>{t(b)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="rounded-xl bg-[#FBFCF8] p-4 border border-[#DCE7D5]">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#14532D]">
-                      {t({ en: "Composition & Dosage", hi: "संरचना और मात्रा" })}
-                    </h3>
-                    <p className="mt-2 text-xs font-semibold text-[#1E7A43]">{t(product.dosage)}</p>
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[#4b5e51]">
-                      {product.composition.map((c) => (
-                        <li key={c}>{c}</li>
-                      ))}
-                    </ul>
-                  </div>
+                <div className="mt-4 rounded-xl border border-[#DCE7D5] bg-[#FBFCF8] p-4">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#14532D]">
+                    {t({ en: "Key Benefits", hi: "मुख्य लाभ" })}
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 text-sm text-[#132217]">
+                    {product.benefits.map((b) => (
+                      <li key={b.en} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1E7A43]" />
+                        <span>{t(b)}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">

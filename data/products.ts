@@ -211,4 +211,92 @@ export const PRODUCTS: NutrifieldProduct[] = [
       { en: "Do not exceed recommended concentration.", hi: "अनुशंसित मात्रा से अधिक उपयोग न करें।" },
     ],
   },
+  {
+    id: "vermi-gold",
+    name: "Nutrifield Vermi Gold",
+    subtitle: {
+      en: "Pure Cow-Dung Vermicompost + Neem Cake + Mustard Cake + Rock Phosphate",
+      hi: "शुद्ध गोबर वर्मीकम्पोस्ट + नीम खली + सरसों खली + रॉक फॉस्फेट",
+    },
+    category: "Soil Enhancer",
+    packSize: "25 kg Bag",
+    image: "/images/products/new-product-1.jpg",
+    crops: ["Apple", "Pear", "Cherry", "Vegetables", "Field Crops"],
+    stages: ["Basal Soil Prep", "Pre-Planting", "Post-Harvest"],
+    dosage: {
+      en: "Apply around active root zone or during soil preparation as per crop requirement.",
+      hi: "फसल की आवश्यकता अनुसार मिट्टी की तैयारी या जड़ क्षेत्र में उपयोग करें।",
+    },
+    composition: [
+      "Organic Carbon: Minimum 18%",
+      "Total Nitrogen: Minimum 1%",
+      "Total Phosphate (P2O5): Minimum 0.8%",
+      "Total Potash (K2O): Minimum 0.8%",
+    ],
+    benefits: [
+      { en: "100% organic Class-A vermicompost blend with Neem & Mustard cake", hi: "नीम व सरसों खली युक्त 100% जैविक क्लास-A वर्मीकम्पोस्ट" },
+      { en: "Improves soil structure, moisture retention, and strong rooting power", hi: "मिट्टी की संरचना, नमी धारण क्षमता और जड़ विकास को बढ़ाता है" },
+      { en: "Increases natural nutrient availability in the root zone", hi: "जड़ क्षेत्र में पोषक तत्वों की उपलब्धता बढ़ाता है" },
+    ],
+    precautions: [
+      { en: "Store in a cool, dry place away from direct sunlight.", hi: "ठंडी और सूखी जगह पर स्टोर करें।" },
+    ],
+  },
+  {
+    id: "vermi-gold-plus",
+    name: "Nutrifield Vermi Gold Plus",
+    subtitle: {
+      en: "Vermicompost Blend + Humic & Fulvic Enriched Organic Soil Nutrition",
+      hi: "ह्यूमिक एवं फुल्विक समृद्ध प्रीमियम जैविक वर्मीकम्पोस्ट",
+    },
+    category: "Soil Enhancer",
+    packSize: "25 kg Bag",
+    image: "/images/products/new-product-3.jpg",
+    crops: ["Apple", "Stone Fruits", "Vegetables", "Spices", "Nursery"],
+    stages: ["Basal Application", "Vegetative Growth", "Soil Recovery"],
+    dosage: {
+      en: "Mix into topsoil or orchard basins during planting and seasonal feeding.",
+      hi: "रोपाई या मौसमी पोषण के समय ऊपरी मिट्टी और थालों में मिलाएं।",
+    },
+    composition: [
+      "Humic Acid: Minimum 2.5%",
+      "Fulvic Acid: Minimum 1.0%",
+      "Total Nitrogen: Minimum 1%, Phosphate & Potash: 0.8% min",
+    ],
+    benefits: [
+      { en: "Enriched with Humic & Fulvic acids for faster nutrient uptake", hi: "तेज पोषक अवशोषण के लिए ह्यूमिक और फुल्विक एसिड से भरपूर" },
+      { en: "Boosts rooting power and microbial activity in tired orchard soils", hi: "बगीचे की मिट्टी में जड़ शक्ति और सूक्ष्मजीव सक्रियता बढ़ाता है" },
+    ],
+    precautions: [
+      { en: "Store in a cool, dry place.", hi: "ठंडी और सूखी जगह पर रखें।" },
+    ],
+  },
+  {
+    id: "super-sticker-spreader",
+    name: "Nutrifield Super Sticker Spreader",
+    subtitle: {
+      en: "Silicone-Based Activator, Spreader & All-Purpose Spray Adjuvant",
+      hi: "सिलिकॉन आधारित स्प्रेडर, स्टिकर एवं ऑल-पर्पस स्प्रे एडजुवेंट",
+    },
+    category: "Foliar Nutrition",
+    packSize: "500 ml / 1 L / 5 Ltr",
+    image: "/images/products/new-product-2.jpg",
+    crops: ["Apple", "Pear", "Vegetables", "Grapes", "All Crops"],
+    stages: ["With Foliar Sprays", "All Crop Stages"],
+    dosage: {
+      en: "Mix cleanly in spray tank water as recommended with foliar nutrition.",
+      hi: "पर्णीय छिड़काव के टैंक में अनुशंसित मात्रा में मिलाएं।",
+    },
+    composition: [
+      "Silicone-Based Activator & Growth Promoter Spreader",
+      "All-Purpose Spray Adjuvant Concentrate",
+    ],
+    benefits: [
+      { en: "Enhances droplet spreading and uniform coverage across waxy leaves", hi: "पत्तियों पर छिड़काव का एकसमान फैलाव और बेहतर पकड़ सुनिश्चित करता है" },
+      { en: "Improves absorption and reduces spray wastage from rain or runoff", hi: "अवशोषण बढ़ाता है और बहाव से होने वाले नुकसान को कम करता है" },
+    ],
+    precautions: [
+      { en: "Shake well before use and follow tank-mix order.", hi: "उपयोग से पहले अच्छी तरह हिलाएं।" },
+    ],
+  },
 ];
