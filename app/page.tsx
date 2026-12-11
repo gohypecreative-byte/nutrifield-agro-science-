@@ -9,6 +9,7 @@ import { StatsStrip } from "@/components/StatsStrip";
 import { AboutPreviewSection } from "@/components/AboutPreviewSection";
 import { TechnologiesSection } from "@/components/TechnologiesSection";
 import { SmartFarmShowcase } from "@/components/SmartFarmShowcase";
+import { HomeFaqSection } from "@/components/HomeFaqSection";
 import { useLanguage } from "@/context/LanguageContext";
 
 const CTA_FLOATING_CARDS = [
@@ -89,7 +90,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="flex flex-col gap-8 bg-[#FBFCF8] pb-12 sm:gap-10 sm:pb-14 lg:gap-20 lg:pb-20">
+    <div className="flex flex-col gap-8 bg-[#FBFCF8] sm:gap-10 lg:gap-20">
       {/* 1. Scroll-Scrubbed Hero + Stats Strip */}
       <div>
         <ScrollHero />
@@ -299,6 +300,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 7. FAQ Section */}
+      <HomeFaqSection />
     </div>
   );
 }

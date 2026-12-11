@@ -159,8 +159,9 @@ export default function HdpNurseryPage() {
           })}
         </h2>
 
-        {/* 2 Videos (Hover on Laptop/Desktop + Play Button on Mobile) */}
+        {/* 2x2 Media Grid: 1st Video, 2nd Photo, 3rd Photo, 4th Video */}
         <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {/* 1st: Video 1 */}
           <NurseryVideoCard
             src="/videos/nursery/nursery-1.mp4"
             poster="/images/nursery/nursery-2.jpg"
@@ -173,6 +174,62 @@ export default function HdpNurseryPage() {
               hi: "नियंत्रित पोषण और सिंचाई में तैयार एकसमान ग्राफ्टेड सेब के पौधे।",
             })}
           />
+
+          {/* 2nd: Photo 2 (moved from 4th) */}
+          <div className="group flex flex-col overflow-hidden rounded-3xl border border-[#DCE7D5] bg-white shadow-sm">
+            <div className="relative aspect-video w-full overflow-hidden bg-[#E8F4EA]">
+              <Image
+                src="/images/nursery/nursery-2.jpg"
+                alt="Polybag grafted apple saplings in Himachal hills"
+                fill
+                sizes="(max-width: 768px) 100vw, 48vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="p-4">
+              <h3 className="font-['Poppins'] text-base font-bold text-[#0F4D22]">
+                {t({
+                  en: "Outdoor Hardened Polybag Sapling Rows",
+                  hi: "बाहरी मौसम के लिए तैयार पॉलीबैग पौधे",
+                })}
+              </h3>
+              <p className="mt-1 text-xs text-[#4b5e51]">
+                {t({
+                  en: "Acclimatized in open Shimla mountain air for strong field survival.",
+                  hi: "शिमला के खुले पहाड़ी मौसम में तैयार मजबूत और स्वस्थ पौधे।",
+                })}
+              </p>
+            </div>
+          </div>
+
+          {/* 3rd: Photo 1 */}
+          <div className="group flex flex-col overflow-hidden rounded-3xl border border-[#DCE7D5] bg-white shadow-sm">
+            <div className="relative aspect-video w-full overflow-hidden bg-[#E8F4EA]">
+              <Image
+                src="/images/nursery/nursery-1.jpg"
+                alt="Tagged Nutrifield rootstock bundles showing dense root system"
+                fill
+                sizes="(max-width: 768px) 100vw, 48vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="p-4">
+              <h3 className="font-['Poppins'] text-base font-bold text-[#0F4D22]">
+                {t({
+                  en: "Batch-Tagged Fibrous Clonal Rootstocks",
+                  hi: "बैच-टैग्ड रेशेदार क्लोनल रूटस्टॉक",
+                })}
+              </h3>
+              <p className="mt-1 text-xs text-[#4b5e51]">
+                {t({
+                  en: "Verified root mass and Nutrifield batch tags for full orchard traceability.",
+                  hi: "पूर्ण ट्रेसबिलिटी के लिए मजबूत जड़ प्रणाली और न्यूट्रीफील्ड बैच टैग।",
+                })}
+              </p>
+            </div>
+          </div>
+
+          {/* 4th: Video 2 (moved from 2nd) */}
           <NurseryVideoCard
             src="/videos/nursery/nursery-2.mp4"
             poster="/images/nursery/nursery-1.jpg"
@@ -185,43 +242,6 @@ export default function HdpNurseryPage() {
               hi: "हर बंडल की मजबूत जड़ों के लिए जांच कर Nutrifield टैग लगाया जाता है।",
             })}
           />
-        </div>
-
-        {/* 2 Crisp Field Photos Row */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#DCE7D5] shadow-sm">
-            <Image
-              src="/images/nursery/nursery-1.jpg"
-              alt="Tagged Nutrifield rootstock bundles showing dense root system"
-              fill
-              sizes="(max-width: 768px) 100vw, 48vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F4D22]/75 via-transparent to-transparent" />
-            <p className="absolute bottom-4 left-5 text-sm font-bold text-white">
-              {t({
-                en: "Batch-Tagged Fibrous Clonal Rootstocks",
-                hi: "बैच-टैग्ड रेशेदार क्लोनल रूटस्टॉक",
-              })}
-            </p>
-          </div>
-
-          <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#DCE7D5] shadow-sm">
-            <Image
-              src="/images/nursery/nursery-2.jpg"
-              alt="Polybag grafted apple saplings in Himachal hills"
-              fill
-              sizes="(max-width: 768px) 100vw, 48vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F4D22]/75 via-transparent to-transparent" />
-            <p className="absolute bottom-4 left-5 text-sm font-bold text-white">
-              {t({
-                en: "Outdoor Hardened Polybag Sapling Rows",
-                hi: "बाहरी मौसम के लिए तैयार पॉलीबैग पौधे",
-              })}
-            </p>
-          </div>
         </div>
       </section>
 
