@@ -51,20 +51,8 @@ export default function CropNutritionPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-3xl">
-        <h1 className="font-heading text-4xl font-bold text-[#14532D] sm:text-5xl">
-          {t({ en: "Crop Nutrition & PGRs", hi: "फसल पोषण एवं PGR उत्पाद" })}
-        </h1>
-        <p className="mt-3 text-base text-[#4b5e51]">
-          {t({
-            en: "Bio-stimulants, specialty PGRs for flowering, fruit setting & sizing, chelated micronutrients, and 100% organic vermicompost.",
-            hi: "बायो-स्टिमुलेंट्स, फल सेट व आकार के लिए विशेष PGR, चेलेटेड सूक्ष्म पोषक तत्व और 100% जैविक वर्मीकम्पोस्ट।",
-          })}
-        </p>
-      </div>
-
       {/* Quick Product Cards Overview */}
-      <section className="mt-8">
+      <section>
         <div className="flex items-end justify-between gap-4">
           <h2 className="section-heading font-['Poppins'] text-[28px] md:text-[36px] lg:text-[48px] font-bold text-[#0F4D22] leading-[1.2] tracking-[-0.5px] text-left">
             {t({ en: "Precision Crop Nutrition & PGRs", hi: "सटीक फसल पोषण एवं PGR उत्पाद" })}

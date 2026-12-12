@@ -52,7 +52,7 @@ export default function DigitalPlatformPage() {
             </div>
             <div className="rounded-xl bg-[#EEF5EA] p-4">
               <p className="text-xs text-[#4b5e51]">{t({ en: "Next Soil Check", hi: "अगली मिट्टी जांच" })}</p>
-              <p className="mt-1 font-heading text-2xl font-bold text-[#14532D]">Nov 2026</p>
+              <p className="mt-1 font-heading text-2xl font-bold text-[#14532D]">Jan 2027</p>
             </div>
           </div>
 
