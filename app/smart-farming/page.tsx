@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Activity, Layers, Radio, RefreshCw, Sprout } from "lucide-react";
+import { Activity } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function SmartFarmingPage() {
@@ -44,8 +44,8 @@ export default function SmartFarmingPage() {
         <div className="lg:col-span-6">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-white shadow-xl">
             <Image
-              src="/images/orchard/smart-orchard-drone-iot.jpg"
-              alt="Smart Orchard Drone and Solar IoT Sensor"
+              src="/images/smart-farming/hero-plot-visibility.jpg"
+              alt="Plot-by-Plot Smart Orchard Visibility"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -58,7 +58,7 @@ export default function SmartFarmingPage() {
       <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {[
           {
-            icon: Radio,
+            image: "/images/smart-farming/solar-field-sensors.jpg",
             title: { en: "Solar Field Sensors", hi: "सोलर फील्ड सेंसर" },
             desc: {
               en: "Track root-zone moisture, EC, soil temperature, and orchard micro-climate.",
@@ -66,7 +66,7 @@ export default function SmartFarmingPage() {
             },
           },
           {
-            icon: RefreshCw,
+            image: "/images/smart-farming/crop-history-rotation.jpg",
             title: { en: "Crop History & Rotation", hi: "फसल इतिहास और चक्र" },
             desc: {
               en: "Multi-season plot records help break pest cycles naturally and optimize nutrition.",
@@ -74,7 +74,7 @@ export default function SmartFarmingPage() {
             },
           },
           {
-            icon: Sprout,
+            image: "/images/smart-farming/carbon-intelligence.jpg",
             title: { en: "Carbon Intelligence", hi: "कार्बन इंटेलिजेंस" },
             desc: {
               en: "Verify biomass growth and soil organic carbon recovery over regenerative seasons.",
@@ -82,23 +82,33 @@ export default function SmartFarmingPage() {
             },
           },
           {
-            icon: Layers,
+            image: "/images/smart-farming/renovation-replanting.jpg",
             title: { en: "Renovation & Replanting", hi: "नवीनीकरण एवं पुनः रोपण" },
             desc: {
               en: "Dated records of perennial block replanting for HDP orchard planning.",
               hi: "HDP बगीचे के नवीनीकरण और पुनः रोपण का व्यवस्थित रिकॉर्ड।",
             },
           },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <div key={item.title.en} className="nf-card p-6">
-              <Icon className="h-7 w-7 text-[#1E7A43]" />
-              <h2 className="mt-3 font-heading text-xl font-bold text-[#14532D]">{t(item.title)}</h2>
+        ].map((item) => (
+          <div
+            key={item.title.en}
+            className="nf-card group flex flex-col overflow-hidden bg-white transition duration-300 hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-md"
+          >
+            <div className="relative aspect-video w-full overflow-hidden bg-[#EEF5EA]">
+              <Image
+                src={item.image}
+                alt={t(item.title)}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <h2 className="font-heading text-xl font-bold text-[#14532D]">{t(item.title)}</h2>
               <p className="mt-2 text-sm text-[#4b5e51]">{t(item.desc)}</p>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
       <div className="mt-10 nf-card flex items-center gap-3 bg-[#EEF5EA] p-5 text-sm text-[#14532D]">

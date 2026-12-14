@@ -3,12 +3,11 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Wrench, Wind, Droplets } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const TOOLS = [
   {
-    icon: Wind,
+    image: "/images/machinery/airblast-drone-sprayer.jpg",
     name: { en: "Orchard Air-Blast & Drone Sprayers", hi: "बगीचा एयर-ब्लास्ट एवं ड्रोन स्प्रेयर" },
     desc: {
       en: "Uniform canopy coverage for high-density orchards with reduced water & drift loss.",
@@ -16,7 +15,7 @@ const TOOLS = [
     },
   },
   {
-    icon: Droplets,
+    image: "/images/machinery/drip-venturi-fertigation.jpg",
     name: { en: "Drip & Venturi Fertigation Units", hi: "ड्रिप एवं वेंचुरी फर्टिगेशन इकाई" },
     desc: {
       en: "Precision root-zone nutrient delivery matched to orchard block stages.",
@@ -24,7 +23,7 @@ const TOOLS = [
     },
   },
   {
-    icon: Wrench,
+    image: "/images/machinery/pruning-grafting-augers.jpg",
     name: { en: "Pruning Shears, Grafting & Soil Augers", hi: "प्रूनिंग कैंची, ग्राफ्टिंग एवं मृदा औजार" },
     desc: {
       en: "Ergonomic orchard hand tools, sapling augers, and clean grafting knives.",
@@ -64,24 +63,36 @@ export default function MachineryPage() {
       </div>
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {TOOLS.map((tool) => {
-          const Icon = tool.icon;
-          return (
-            <div key={tool.name.en} className="nf-card flex flex-col justify-between p-6">
-              <div>
-                <Icon className="h-7 w-7 text-[#1E7A43]" />
-                <h2 className="mt-3 font-heading text-xl font-bold text-[#14532D]">{t(tool.name)}</h2>
+        {TOOLS.map((tool) => (
+          <div
+            key={tool.name.en}
+            className="nf-card group flex flex-col justify-between overflow-hidden bg-white transition duration-300 hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-md"
+          >
+            <div>
+              <div className="relative aspect-video w-full overflow-hidden bg-[#EEF5EA]">
+                <Image
+                  src={tool.image}
+                  alt={t(tool.name)}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-6 pb-0">
+                <h2 className="font-heading text-xl font-bold text-[#14532D]">{t(tool.name)}</h2>
                 <p className="mt-2 text-sm text-[#4b5e51]">{t(tool.desc)}</p>
               </div>
+            </div>
+            <div className="p-6 pt-5">
               <Link
                 href="/contact"
-                className="mt-5 inline-flex w-fit rounded-full bg-[#EEF5EA] px-4 py-2 text-xs font-semibold text-[#14532D] hover:bg-[#14532D] hover:text-white"
+                className="inline-flex w-fit rounded-full bg-[#EEF5EA] px-4 py-2 text-xs font-semibold text-[#14532D] transition hover:bg-[#14532D] hover:text-white"
               >
                 {t({ en: "Request Demo / Quote", hi: "डेमो / कोटेशन मांगें" })}
               </Link>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </div>
   );
