@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { Calendar, ExternalLink, Landmark } from "lucide-react";
+import { Calendar, ExternalLink, Landmark, Play } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const CALENDAR = [
@@ -17,6 +17,66 @@ const SCHEMES = [
   { name: "Soil Health Card Scheme", url: "https://soilhealth.dac.gov.in/" },
   { name: "Pradhan Mantri Fasal Bima Yojana", url: "https://pmfby.gov.in/" },
 ];
+
+const VIDEO_GUIDES = [
+  { src: "/videos/orchard-clip-2.mp4", title: { en: "High-Density Orchard Canopy", hi: "हाई-डेंसिटी बगीचा छत्र" } },
+  { src: "/videos/orchard-clip-3.mp4", title: { en: "Field Nutrition & Fruit Quality", hi: "फसल पोषण और फल गुणवत्ता" } },
+  { src: "/videos/orchard-clip-4.mp4", title: { en: "Orchard Management in Practice", hi: "व्यावहारिक बगीचा प्रबंधन" } },
+];
+
+function VideoGuideCard({ src, title }: { src: string; title: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const startPlayback = () => {
+    videoRef.current?.play().catch(() => {});
+  };
+
+  const pausePlayback = () => {
+    videoRef.current?.pause();
+  };
+
+  return (
+    <div
+      className="nf-card overflow-hidden p-3"
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") startPlayback();
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") pausePlayback();
+      }}
+    >
+      <div className="relative overflow-hidden rounded-xl bg-black">
+        <video
+          ref={videoRef}
+          src={src}
+          controls={isPlaying}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onEnded={() => setIsPlaying(false)}
+          className="aspect-video w-full object-cover"
+        />
+        {!isPlaying && (
+          <button
+            type="button"
+            onClick={startPlayback}
+            aria-label={`Play ${title}`}
+            className="absolute inset-0 flex items-center justify-center bg-black/20 transition hover:bg-black/10"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#14532D] shadow-md transition hover:scale-105">
+              <Play className="ml-0.5 h-5 w-5 fill-current" />
+            </span>
+          </button>
+        )}
+      </div>
+      <p className="mt-2.5 px-1 font-heading text-base font-bold text-[#14532D]">{title}</p>
+    </div>
+  );
+}
 
 export default function FarmersCentrePage() {
   const { t } = useLanguage();
@@ -67,22 +127,8 @@ export default function FarmersCentrePage() {
         {t({ en: "Orchard & Field Video Guides", hi: "बगीचा और खेत वीडियो गाइड" })}
       </h2>
       <div className="mt-4 grid gap-6 md:grid-cols-3">
-        {[
-          { src: "/videos/orchard-clip-2.mp4", title: { en: "High-Density Orchard Canopy", hi: "हाई-डेंसिटी बगीचा छत्र" } },
-          { src: "/videos/orchard-clip-3.mp4", title: { en: "Field Nutrition & Fruit Quality", hi: "फसल पोषण और फल गुणवत्ता" } },
-          { src: "/videos/orchard-clip-4.mp4", title: { en: "Orchard Management in Practice", hi: "व्यावहारिक बगीचा प्रबंधन" } },
-        ].map((v) => (
-          <div key={v.src} className="nf-card overflow-hidden p-3">
-            <video
-              src={v.src}
-              controls
-              muted
-              playsInline
-              preload="metadata"
-              className="aspect-video w-full rounded-xl bg-black object-cover"
-            />
-            <p className="mt-2.5 px-1 font-heading text-base font-bold text-[#14532D]">{t(v.title)}</p>
-          </div>
+        {VIDEO_GUIDES.map((v) => (
+          <VideoGuideCard key={v.src} src={v.src} title={t(v.title)} />
         ))}
       </div>
 
