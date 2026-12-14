@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Calendar, MessageCircle, Phone, Sprout, Users } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -26,30 +27,40 @@ export default function AgronomyAdvisoryPage() {
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {[
           {
-            icon: Sprout,
+            image: "/images/advisory/orchard-canopy-pruning.jpg",
             title: { en: "Orchard Canopy & Pruning", hi: "बगीचा छंटाई एवं प्रशिक्षण" },
             desc: { en: "HDP central-leader training, spur balance, and pollination planning.", hi: "HDP सेंट्रल लीडर प्रशिक्षण और परागण योजना।" },
           },
           {
-            icon: Calendar,
+            image: "/images/advisory/stage-wise-nutrition.jpg",
             title: { en: "Stage-Wise Nutrition", hi: "अवस्था-आधारित पोषण" },
             desc: { en: "Custom nutrition calendars matched to your Lab-to-Soil report.", hi: "मिट्टी जांच रिपोर्ट के अनुसार सटीक पोषण कैलेंडर।" },
           },
           {
-            icon: Users,
+            image: "/images/advisory/farmer-field-training.jpg",
             title: { en: "Farmer Field Training", hi: "किसान प्रशिक्षण शिविर" },
             desc: { en: "On-orchard demonstrations across Himachal & Haryana belts.", hi: "हिमाचल और हरियाणा में प्रत्यक्ष बगीचा प्रशिक्षण।" },
           },
-        ].map((card) => {
-          const Icon = card.icon;
-          return (
-            <div key={card.title.en} className="nf-card p-6">
-              <Icon className="h-7 w-7 text-[#1E7A43]" />
-              <h2 className="mt-3 font-heading text-xl font-bold text-[#14532D]">{t(card.title)}</h2>
+        ].map((card) => (
+          <div
+            key={card.title.en}
+            className="nf-card group flex flex-col overflow-hidden bg-white transition duration-300 hover:-translate-y-0.5 hover:border-[#1E7A43] hover:shadow-md"
+          >
+            <div className="relative aspect-video w-full overflow-hidden bg-[#EEF5EA]">
+              <Image
+                src={card.image}
+                alt={t(card.title)}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <h2 className="font-heading text-xl font-bold text-[#14532D]">{t(card.title)}</h2>
               <p className="mt-2 text-sm text-[#4b5e51]">{t(card.desc)}</p>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
       <div className="mt-10 nf-card flex flex-wrap items-center justify-between gap-4 bg-[#EEF5EA] p-6">
