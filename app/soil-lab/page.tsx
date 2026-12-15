@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { PrivacyPadlock } from "@/components/PrivacyPadlock";
+import { COMPANY } from "@/data/company";
 import { useLanguage } from "@/context/LanguageContext";
 
 function classifyLevel(val: number, lowMax: number, highMin: number) {
@@ -169,17 +170,30 @@ export default function SoilLabPage() {
                 {t({ en: "Reference Number:", hi: "संदर्भ संख्या:" })}{" "}
                 <strong className="text-[#14532D]">{refNumber}</strong>
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setRefNumber(null);
-                  setName("");
-                  setPhone("");
-                }}
-                className="mt-4 rounded-full bg-[#14532D] px-5 py-2 text-xs font-semibold text-white"
-              >
-                {t({ en: "Book Another Sample", hi: "एक और जांच बुक करें" })}
-              </button>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={`https://wa.me/917061009669?text=${encodeURIComponent(
+                    `Hello Nutrifield Soil Lab,\nBooking Ref: ${refNumber}\nName: ${name}\nPhone: +91 ${phone}\nVillage/Block: ${village || "N/A"}\nCrop: ${crop}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1E7A43] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#14532D]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t({ en: "Send on WhatsApp", hi: "व्हाट्सएप पर भी भेजें" })}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRefNumber(null);
+                    setName("");
+                    setPhone("");
+                  }}
+                  className="rounded-full border border-[#14532D] bg-white px-5 py-2 text-xs font-semibold text-[#14532D] transition hover:bg-[#EEF5EA]"
+                >
+                  {t({ en: "Book Another Sample", hi: "एक और जांच बुक करें" })}
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleBook} className="mt-4 space-y-4">

@@ -124,16 +124,29 @@ export default function ContactPage() {
                 {t({ en: "Reference ID:", hi: "संदर्भ संख्या:" })}{" "}
                 <strong className="text-[#14532D]">{submittedRef}</strong>
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmittedRef(null);
-                  setMessage("");
-                }}
-                className="mt-5 rounded-full bg-[#14532D] px-6 py-2.5 text-xs font-semibold text-white"
-              >
-                {t({ en: "Send Another Enquiry", hi: "एक और संदेश भेजें" })}
-              </button>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={`https://wa.me/917061009669?text=${encodeURIComponent(
+                    `Hello Nutrifield,\nRef: ${submittedRef}\nName: ${name}\nPhone: +91 ${phone}\nTopic: ${topic}\nMessage: ${message || "N/A"}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1E7A43] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#14532D]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t({ en: "Send on WhatsApp", hi: "व्हाट्सएप पर भी भेजें" })}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmittedRef(null);
+                    setMessage("");
+                  }}
+                  className="rounded-full border border-[#14532D] bg-white px-5 py-2.5 text-xs font-semibold text-[#14532D] transition hover:bg-[#EEF5EA]"
+                >
+                  {t({ en: "Send Another Enquiry", hi: "एक और संदेश भेजें" })}
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
