@@ -40,8 +40,10 @@ export function Navbar() {
   }, [mobileOpen]);
 
   const morePages = NAV_ALL_PAGES.filter(
-    (item) => !NAV_PRIMARY.some((p) => p.href === item.href)
+    (item) => item.href !== "/weather" && !NAV_PRIMARY.some((p) => p.href === item.href)
   );
+
+  const mobilePages = NAV_ALL_PAGES.filter((item) => item.href !== "/weather");
 
   return (
     <header
@@ -50,7 +52,7 @@ export function Navbar() {
       } z-40 px-2.5 pt-2.5 sm:px-4 lg:px-5`}
     >
       <div
-        className={`mx-auto flex w-full max-w-[1680px] items-center justify-between gap-2 rounded-full px-3 py-2 transition-all duration-300 sm:gap-2.5 sm:px-5 lg:px-4 xl:px-7 ${
+        className={`mx-auto flex w-full max-w-[1680px] items-center justify-between gap-1.5 rounded-full px-3 py-2 transition-all duration-300 sm:gap-2 sm:px-4 lg:px-3.5 xl:px-5 2xl:px-7 ${
           transparent
             ? "border border-transparent bg-transparent shadow-none"
             : "border border-transparent bg-transparent shadow-none lg:border-[#DCE7D5] lg:bg-[#FBFCF8]/95 lg:shadow-md lg:backdrop-blur-md"
@@ -58,21 +60,23 @@ export function Navbar() {
       >
         <Link
           href="/"
-          className="shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D]"
+          className="shrink-0 origin-left rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] lg:scale-90 xl:scale-100"
           aria-label="Nutrifield Agro Science Home"
         >
           <NutrifieldLogo light={transparent} />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-2.5 2xl:gap-5" aria-label="Main Navigation">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0 lg:flex xl:gap-0.5 2xl:gap-2" aria-label="Main Navigation">
           {NAV_PRIMARY.map((item) => {
-            const active = pathname === item.href;
+            const active =
+              pathname === item.href ||
+              (item.href === "/smart-farming" && pathname === "/weather");
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium transition-colors lg:px-2 xl:px-3.5 xl:py-2 xl:text-[15px] 2xl:px-5 2xl:py-2.5 2xl:text-base ${
+                className={`whitespace-nowrap rounded-full px-1.5 py-1.5 text-[11.5px] font-medium transition-colors xl:px-2.5 xl:py-1.5 xl:text-[13px] 2xl:px-3.5 2xl:py-2 2xl:text-[15px] ${
                   transparent
                     ? active
                       ? "bg-white/20 text-white font-semibold"
@@ -98,7 +102,7 @@ export function Navbar() {
               onClick={() => setMoreOpen((v) => !v)}
               onBlur={() => setTimeout(() => setMoreOpen(false), 180)}
               aria-expanded={moreOpen}
-              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium transition-colors lg:px-2 xl:px-3.5 xl:py-2 xl:text-[15px] 2xl:px-5 2xl:py-2.5 2xl:text-base ${
+              className={`inline-flex items-center gap-0.5 whitespace-nowrap rounded-full px-1.5 py-1.5 text-[11.5px] font-medium transition-colors xl:gap-1 xl:px-2.5 xl:py-1.5 xl:text-[13px] 2xl:px-3.5 2xl:py-2 2xl:text-[15px] ${
                 transparent
                   ? "text-white/90 hover:bg-white/15 hover:text-white"
                   : "text-[#132217] hover:bg-[#EEF5EA]/70 hover:text-[#14532D]"
@@ -137,7 +141,7 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label="Switch language between English and Hindi"
-            className={`inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-xs font-semibold transition xl:min-h-[40px] xl:gap-1.5 xl:px-3.5 xl:text-sm ${
+            className={`inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap rounded-full border px-2 py-1 text-[11px] font-semibold transition xl:min-h-[38px] xl:gap-1.5 xl:px-3 xl:py-1.5 xl:text-xs 2xl:min-h-[40px] 2xl:px-3.5 2xl:text-sm ${
               transparent
                 ? "border-white/35 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
                 : "border-[#DCE7D5] bg-[#EEF5EA] text-[#14532D] hover:bg-[#dcebd3]"
@@ -154,14 +158,16 @@ export function Navbar() {
 
           <Link
             href="/digital-platform"
-            className={`hidden min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:inline-flex xl:min-h-[40px] xl:px-4 xl:text-sm ${
+            title={t({ en: "Platform", hi: "प्लेटफॉर्म" })}
+            aria-label={t({ en: "Platform", hi: "प्लेटफॉर्म" })}
+            className={`hidden min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold transition sm:inline-flex xl:min-h-[38px] xl:px-3 xl:py-1.5 xl:text-xs 2xl:min-h-[40px] 2xl:px-4 2xl:text-sm ${
               transparent
                 ? "border-white/40 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
                 : "border-[#14532D]/25 bg-white text-[#14532D] hover:bg-[#EEF5EA]"
             }`}
           >
             <User className="h-4 w-4" />
-            {t({ en: "Platform", hi: "प्लेटफॉर्म" })}
+            <span className="lg:hidden xl:inline">{t({ en: "Platform", hi: "प्लेटफॉर्म" })}</span>
           </Link>
 
           <button
@@ -184,7 +190,7 @@ export function Navbar() {
       {mobileOpen && (
         <div className="mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#DCE7D5] bg-[#FBFCF8] px-4 py-4 shadow-xl lg:hidden">
           <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-            {NAV_ALL_PAGES.map((page) => (
+            {mobilePages.map((page) => (
               <Link
                 key={page.href}
                 href={page.href}
@@ -192,7 +198,7 @@ export function Navbar() {
                 className={`flex min-h-[48px] items-center rounded-xl px-4 py-2.5 text-sm font-medium ${
                   pathname === page.href
                     ? "bg-[#14532D] text-white"
-                    : "bg-white text-[#132217] border border-[#DCE7D5]"
+                    : "border border-[#DCE7D5] bg-white text-[#132217]"
                 }`}
               >
                 {t(page.label)}

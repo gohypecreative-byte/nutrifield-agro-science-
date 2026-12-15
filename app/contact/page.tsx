@@ -4,7 +4,52 @@ import React, { useState } from "react";
 import { CheckCircle2, Clock, Loader2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PrivacyPadlock } from "@/components/PrivacyPadlock";
 import { COMPANY } from "@/data/company";
-import { useLanguage } from "@/context/LanguageContext";
+import { BilingualText, useLanguage } from "@/context/LanguageContext";
+
+const TOPIC_MESSAGE_META: Record<string, { label: BilingualText; placeholder: BilingualText }> = {
+  "Product / Crop Nutrition": {
+    label: { en: "Message / Crop Details", hi: "संदेश / फसल विवरण" },
+    placeholder: {
+      en: "Share your crop, orchard age, or product requirement...",
+      hi: "अपनी फसल, बगीचे की उम्र या उत्पाद आवश्यकता लिखें...",
+    },
+  },
+  "HDP Nursery Saplings": {
+    label: { en: "Message / Nursery & Sapling Details", hi: "संदेश / नर्सरी एवं पौध विवरण" },
+    placeholder: {
+      en: "Share rootstock/variety, sapling quantity, and planting location...",
+      hi: "रूटस्टॉक/किस्म, पौधों की संख्या और रोपण स्थान लिखें...",
+    },
+  },
+  "Soil & Leaf Testing": {
+    label: { en: "Message / Soil & Leaf Sample Details", hi: "संदेश / मृदा एवं पत्ती जांच विवरण" },
+    placeholder: {
+      en: "Share number of samples, block area, and orchard location...",
+      hi: "नमूनों की संख्या, बगीचे का क्षेत्रफल और स्थान लिखें...",
+    },
+  },
+  "Agri Machinery & Equipment": {
+    label: { en: "Message / Machinery Details", hi: "संदेश / मशीनरी विवरण" },
+    placeholder: {
+      en: "Share machine name (sprayer, power tiller, pump, tools) and quantity...",
+      hi: "मशीन का नाम (स्प्रेयर, पावर टिलर, पंप, औजार) और संख्या लिखें...",
+    },
+  },
+  "Dealer / Business Partnership": {
+    label: { en: "Message / Partnership Details", hi: "संदेश / डीलरशिप एवं साझेदारी विवरण" },
+    placeholder: {
+      en: "Share your firm name, district/territory, and business details...",
+      hi: "अपनी फर्म का नाम, जिला/क्षेत्र और व्यवसाय का विवरण लिखें...",
+    },
+  },
+  Careers: {
+    label: { en: "Message / Role & Experience Details", hi: "संदेश / पद एवं अनुभव विवरण" },
+    placeholder: {
+      en: "Share the role you are applying for, experience, and preferred location...",
+      hi: "आवेदन पद, अनुभव और पसंदीदा स्थान का विवरण लिखें...",
+    },
+  },
+};
 
 export default function ContactPage() {
   const { t } = useLanguage();
@@ -18,6 +63,7 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const currentTopicMeta = TOPIC_MESSAGE_META[topic] ?? TOPIC_MESSAGE_META["Product / Crop Nutrition"];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -161,7 +207,8 @@ export default function ContactPage() {
                   >
                     <option>Product / Crop Nutrition</option>
                     <option>HDP Nursery Saplings</option>
-                    <option>Soil & Leaf Testing</option>
+                    <option>Soil &amp; Leaf Testing</option>
+                    <option>Agri Machinery &amp; Equipment</option>
                     <option>Dealer / Business Partnership</option>
                     <option>Careers</option>
                   </select>
@@ -170,12 +217,13 @@ export default function ContactPage() {
 
               <div>
                 <label className="block text-xs font-bold text-[#14532D]">
-                  {t({ en: "Message / Crop Details", hi: "संदेश / फसल विवरण" })}
+                  {t(currentTopicMeta.label)}
                 </label>
                 <textarea
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
+                  placeholder={t(currentTopicMeta.placeholder)}
                   className="mt-1 w-full rounded-xl border border-[#DCE7D5] p-3.5 text-sm"
                 />
               </div>

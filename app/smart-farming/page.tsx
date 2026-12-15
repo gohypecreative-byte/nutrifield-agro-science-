@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Activity } from "lucide-react";
+import { WeatherForecastSection } from "@/components/WeatherForecastSection";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function SmartFarmingPage() {
@@ -32,12 +33,12 @@ export default function SmartFarmingPage() {
             >
               {t({ en: "View Digital Platform", hi: "डिजिटल प्लेटफॉर्म देखें" })}
             </Link>
-            <Link
-              href="/weather"
+            <a
+              href="#weather-forecast"
               className="tap-target inline-flex items-center rounded-full border border-[#14532D] px-6 py-3 text-sm font-semibold text-[#14532D]"
             >
               {t({ en: "Weather Telemetry", hi: "मौसम जानकारी" })}
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -120,6 +121,11 @@ export default function SmartFarmingPage() {
           })}
         </p>
       </div>
+
+      {/* Weather & Forecast Section */}
+      <section id="weather-forecast" className="mt-14 scroll-mt-24 border-t border-[#DCE7D5] pt-12">
+        <WeatherForecastSection headingAs="h2" />
+      </section>
     </div>
   );
 }

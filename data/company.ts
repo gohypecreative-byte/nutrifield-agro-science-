@@ -39,6 +39,8 @@ export const NAV_PRIMARY = [
   { href: "/crop-nutrition", label: { en: "Products", hi: "उत्पाद" } },
   { href: "/hdp-nursery", label: { en: "HDP Nursery", hi: "HDP नर्सरी" } },
   { href: "/soil-lab", label: { en: "Soil Lab", hi: "मृदा लैब" } },
+  { href: "/machinery", label: { en: "Machinery", hi: "मशीनरी" } },
+  { href: "/smart-farming", label: { en: "Smart Farming", hi: "स्मार्ट फार्मिंग" } },
   { href: "/ai-agriculture", label: { en: "Ask AI", hi: "AI सलाह" } },
   { href: "/contact", label: { en: "Contact", hi: "संपर्क" } },
 ];
