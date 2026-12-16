@@ -91,9 +91,9 @@ export function Footer() {
                 className="h-20 w-20 shrink-0 rounded-full object-cover shadow-md ring-2 ring-[#A3D65C]/40"
               />
               <div>
-                <p className="font-heading text-lg font-bold text-white">Nutrifield</p>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A3D65C]">
-                  Agro Science
+                <p className="font-heading text-lg font-bold leading-snug text-white">Nutrifield</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A3D65C]">
+                  Agro Science Private Limited
                 </p>
               </div>
             </div>
