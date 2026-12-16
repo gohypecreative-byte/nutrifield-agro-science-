@@ -126,7 +126,7 @@ export default function ContactPage() {
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href={`https://wa.me/917061009669?text=${encodeURIComponent(
+                  href={`https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(
                     `Hello Nutrifield,\nRef: ${submittedRef}\nName: ${name}\nPhone: +91 ${phone}\nTopic: ${topic}\nMessage: ${message || "N/A"}`
                   )}`}
                   target="_blank"

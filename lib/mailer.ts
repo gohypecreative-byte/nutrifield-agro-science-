@@ -22,7 +22,7 @@ export function escapeHtml(value: string): string {
  * credentials are not yet configured in environment variables.
  */
 export async function sendNotificationEmail(payload: EmailPayload): Promise<boolean> {
-  const toEmail = process.env.ENQUIRY_TO_EMAIL || "reyan2882@gmail.com";
+  const toEmail = process.env.ENQUIRY_TO_EMAIL || "hello@nutrifield.co";
   const fromEmail = process.env.SMTP_FROM || process.env.SMTP_USER || "onboarding@resend.dev";
 
   const smtpHost = process.env.SMTP_HOST;

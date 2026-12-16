@@ -172,7 +172,7 @@ export default function SoilLabPage() {
               </p>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href={`https://wa.me/917061009669?text=${encodeURIComponent(
+                  href={`https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(
                     `Hello Nutrifield Soil Lab,\nBooking Ref: ${refNumber}\nName: ${name}\nPhone: +91 ${phone}\nVillage/Block: ${village || "N/A"}\nCrop: ${crop}`
                   )}`}
                   target="_blank"
